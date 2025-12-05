@@ -1,0 +1,3008 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta charset="UTF-8">
+    <title>CK Kontrol Sistemi - Gelişmiş Sürüm</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <style>
+        :root{--nav:#2c3e50;--accent:#2980b9;--ok:#27ae60;--danger:#e74c3c;--warning:#f39c12}
+        body{font-family:Arial,Helvetica,sans-serif;margin:0;display:flex;min-height:100vh}
+        nav{width:260px;background:var(--nav);color:#fff;padding:18px;box-sizing:border-box}
+        nav h2{margin:6px 0 14px;text-align:center}
+        nav ul{list-style:none;padding:0;margin:0}
+        nav li{margin:10px 0;cursor:pointer;padding:8px;border-radius:4px}
+        nav li:hover{background:#1a252f}
+        main{flex:1;padding:18px;background:#ecf0f1;overflow:auto}
+        h1{margin:0 0 12px;color:#2c3e50}
+        .card{background:#fff;padding:14px;border-radius:6px;border:1px solid #d0d7db;margin-bottom:12px}
+        .flex{display:flex;gap:10px;align-items:center}
+        .right{margin-left:auto}
+        table{width:100%;border-collapse:collapse;background:#fff}
+        th,td{padding:8px;border:1px solid #d0d7db;text-align:left;vertical-align:middle}
+        th{background:#34495e;color:#fff}
+        input[type=text],input[type=number],input[type=date],input[type=password],select,textarea{width:100%;padding:8px;border:1px solid #ccc;border-radius:4px;box-sizing:border-box}
+        input[type=file]{padding:6px}
+        button{padding:8px 12px;border-radius:6px;border:none;cursor:pointer}
+        .btn-primary{background:var(--ok);color:#fff}
+        .btn-accent{background:var(--accent);color:#fff}
+        .btn-danger{background:var(--danger);color:#fff}
+        .btn-warning{background:var(--warning);color:#fff}
+        .thumb{max-width:80px;max-height:60px;border:1px solid #ccc;border-radius:4px;display:none;margin-top:6px}
+        .hidden{display:none}
+        .small{font-size:12px;color:#666}
+        .muted{color:#666;font-size:13px}
+        .kapasite-input{width:120px;margin-left:8px}
+        .sube-form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+        .chart-container{width:100%;max-width:900px;height:360px;margin-top:12px}
+        .resim-card{width:200px;padding:8px;border:1px solid #d0d7db;border-radius:6px;background:#fff;text-align:center}
+        .resim-card img{max-width:100%;max-height:110px;border-radius:4px;margin-top:6px}
+        .resimler-grid{display:flex;flex-wrap:wrap;gap:10px}
+        .stok-dusuk{background:#ffeaa7 !important}
+        .stok-kritik{background:#fab1a0 !important}
+        .user-admin{color:#e74c3c;font-weight:bold}
+        .user-manager{color:#3498db;font-weight:bold}
+        .user-viewer{color:#27ae60;font-weight:bold}
+        .depo-transfer{background:#fff3cd;border:1px solid #ffeaa7}
+        .stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:16px}
+        .stat-card{background:#fff;padding:16px;border-radius:8px;text-align:center;box-shadow:0 2px 4px rgba(0,0,0,0.1)}
+        .stat-value{font-size:24px;font-weight:bold;margin:8px 0}
+        .stat-label{font-size:12px;color:#666}
+        .transfer-dis{background:#e8f5e8;border:1px solid #27ae60}
+        .transfer-type-select{width:100%;padding:8px;border:1px solid #ccc;border-radius:4px;margin-bottom:12px}
+        .external-highlight{background:#ffeaa7 !important}
+        .sinif-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;margin-top:12px}
+        .sinif-card{background:#fff;padding:12px;border-radius:6px;border:1px solid #d0d7db}
+        .sinif-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+        .sinif-products{max-height:200px;overflow-y:auto}
+        .sinif-product-item{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid #f0f0f0}
+        
+        /* Giriş ekranı stilleri */
+        .login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 10000;
+        }
+
+        .login-card {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        .login-logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .login-subtitle {
+            color: #7f8c8d;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        .login-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .form-group {
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #2c3e50;
+            font-weight: bold;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ecf0f1;
+            border-radius: 6px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus {
+            border-color: #3498db;
+            outline: none;
+        }
+
+        .login-btn {
+            background: #3498db;
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .login-btn:hover {
+            background: #2980b9;
+        }
+
+        .login-footer {
+            margin-top: 20px;
+            color: #7f8c8d;
+            font-size: 12px;
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 12px 20px;
+            border-radius: 4px;
+            color: white;
+            z-index: 10000;
+            max-width: 300px;
+            animation: slideIn 0.3s ease;
+        }
+
+        .notification.info { background: #3498db; }
+        .notification.success { background: #27ae60; }
+        .notification.warning { background: #f39c12; }
+        .notification.error { background: #e74c3c; }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        /* Modal improvements */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            max-width: 90vw;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        /* Mobile improvements */
+        @media(max-width:900px){
+            .login-card {
+                margin: 20px;
+                padding: 30px 20px;
+            }
+            nav{display:none}
+            body{display:block}
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 8px;
+            }
+            .stat-card {
+                padding: 12px;
+            }
+            .stat-value {
+                font-size: 18px;
+            }
+            table {
+                font-size: 12px;
+            }
+            .flex {
+                flex-direction: column;
+                gap: 8px;
+            }
+            .right {
+                margin-left: 0;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Giriş Ekranı -->
+<div id="loginScreen" class="login-container">
+    <div class="login-card">
+        <div class="login-logo">CK KONTROL SİSTEMİ</div>
+        <div class="login-subtitle">Lütfen giriş yapınız</div>
+        
+        <div class="login-form">
+            <div class="form-group">
+                <label for="loginUsername">Kullanıcı Adı</label>
+                <input type="text" id="loginUsername" placeholder="Kullanıcı adınızı giriniz" value="admin">
+            </div>
+            
+            <div class="form-group">
+                <label for="loginPassword">Şifre</label>
+                <input type="password" id="loginPassword" placeholder="Şifrenizi giriniz" value="admin123">
+            </div>
+            
+            <button class="login-btn" onclick="login()">Giriş Yap</button>
+        </div>
+        
+        <div class="login-footer">
+            Varsayılan kullanıcı: admin / admin123
+        </div>
+    </div>
+</div>
+
+<nav>
+  <h2>CK KONTROL SİSTEMİ</h2>
+  <div style="padding:8px;background:#1a252f;border-radius:4px;margin-bottom:12px;font-size:12px">
+    <strong id="currentUser">Kullanıcı: Yükleniyor...</strong>
+  </div>
+  <ul>
+    <li onclick="show('ana')">Ana Ekran: Ürün Listesi</li>
+    <li onclick="show('eklecikar')">Ekle / Çıkar Menüsü</li>
+    <li onclick="show('rapor')">Rapor Ekranı</li>
+    <li onclick="show('gelismisrapor')">Gelişmiş Raporlar</li>
+    <li onclick="show('konumlar')">Ürün Konumları</li>
+    <li onclick="show('depotransfer')">Depo Transfer</li>
+    <li onclick="show('siniflar')">Ürün Sınıfları</li>
+    <li onclick="show('resimler')">Ürün Resimleri</li>
+    <li onclick="show('istem')">Ürün İstek Formu</li>
+    <li onclick="show('subeler')">Mal Verilen Şubeler</li>
+    <li onclick="show('kullanicilar')" id="kullaniciYonetimiTab" style="display:none">Kullanıcı Yönetimi</li>
+    <li onclick="logout()" style="color:#e74c3c;margin-top:20px">Çıkış Yap</li>
+  </ul>
+</nav>
+
+<main>
+  <h1>CK Kontrol Sistemi <small id="pageTitle"></small></h1>
+
+  <!-- ANA EKRAN -->
+  <section id="ana" class="card">
+    <div class="flex">
+      <h2 style="margin:0">Ürün Listesi</h2>
+      <div class="right" style="display:flex;gap:8px;align-items:center">
+        <input id="search" type="text" placeholder="Ürün adı ile ara..." />
+        <button class="btn-accent" onclick="filterSearch()">Ara</button>
+        <button onclick="refreshAll()">Yenile</button>
+        <button onclick="clearAllData()" title="Tüm verileri sil (localStorage)" class="btn-danger" id="clearAllBtn" style="display:none">Tümünü Temizle</button>
+      </div>
+    </div>
+    
+    <!-- İstatistik Kartları -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">Toplam Ürün</div>
+        <div class="stat-value" id="totalProducts">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Toplam Stok</div>
+        <div class="stat-value" id="totalStock">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Toplam Değer</div>
+        <div class="stat-value" id="totalValue">0 TL</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Düşük Stok</div>
+        <div class="stat-value" id="lowStock">0</div>
+      </div>
+    </div>
+
+    <div style="overflow:auto;margin-top:10px">
+      <table id="mainTable">
+        <thead>
+          <tr>
+            <th>#</th><th>Adı</th><th>Sınıf</th><th>Depo</th><th>Bölüm</th>
+            <th>Stok</th><th>Fiyat</th><th>Durum</th><th>Tarih</th><th>Resim</th>
+            <th id="actionsHeader">İşlem</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- EKLE / ÇIKAR -->
+  <section id="eklecikar" class="card hidden">
+    <h2>Ürün Ekle / Satış / Çıkış</h2>
+    
+    <div style="display:flex;gap:12px;flex-wrap:wrap">
+      <div style="flex:1 1 260px">
+        <label>Depo Türü</label>
+        <select id="depoSelect"></select>
+      </div>
+      <div style="flex:1 1 260px">
+        <label>Bölüm</label>
+        <select id="bolumSelect"></select>
+      </div>
+      <div style="flex:1 1 200px">
+        <label>Tarih (otomatik/manuel)</label>
+        <input id="tarihInput" type="date" />
+        <div class="small" style="margin-top:6px">
+          <button class="btn-accent" onclick="setNow()">Şimdi ayarla</button>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:12px">
+      <div style="flex:1 1 360px">
+        <label>Ürün Adı</label>
+        <input id="adi" type="text" placeholder="Örn: Su" oninput="suggestLocationFromName()" />
+        <div class="muted small">Otomatik atama: ürün adına göre öneri yapılır; istersen depo/bölüm manuel değiştir.</div>
+      </div>
+      <div style="flex:1 1 200px">
+        <label>Sınıf</label>
+        <input id="sinif" type="text" placeholder="Örn: İçecek" list="sinifList" />
+        <datalist id="sinifList"></datalist>
+      </div>
+      <div style="flex:1 1 120px">
+        <label>Stok</label>
+        <input id="stok" type="number" min="0" />
+      </div>
+      <div style="flex:1 1 160px">
+        <label>Fiyat</label>
+        <input id="fiyat" type="text" />
+      </div>
+    </div>
+
+    <div style="margin-top:12px;display:flex;gap:12px;flex-wrap:wrap">
+      <div style="flex:1 1 520px">
+        <label>Ürün Açıklaması (opsiyonel)</label>
+        <textarea id="aciklama" rows="3" placeholder="Kısa açıklama..."></textarea>
+      </div>
+    </div>
+
+    <div style="margin-top:12px;display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap">
+      <div style="flex:1 1 320px">
+        <label>Resim (isteğe bağlı)</label>
+        <input id="resimInput" type="file" accept="image/*" />
+        <img id="resimPreview" class="thumb" alt="önizleme">
+      </div>
+
+      <div style="flex:1 1 220px">
+        <label>İşlem</label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button id="saveBtn" class="btn-primary" onclick="saveAs('stok')">Ekle (Stok)</button>
+          <button class="btn-accent" onclick="saveAs('satis')">Satışa Ekle</button>
+          <button class="btn-danger" onclick="saveAs('cikis')">Çıkış</button>
+          <button onclick="cancelEdit()">İptal</button>
+        </div>
+        <div class="small" style="margin-top:8px">Not: Kapasite limiti kontrol edilir; aşarsa uyarı verilir.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RAPOR -->
+  <section id="rapor" class="card hidden">
+    <div style="display:flex;align-items:center;gap:8px">
+      <h2 style="margin:0">Rapor Ekranı</h2>
+      <div class="right">
+        <button class="btn-accent" onclick="renderReport()">Yenile</button>
+        <button class="btn-accent" onclick="downloadPDF()">PDF İndir (Resimli)</button>
+      </div>
+    </div>
+    <div style="overflow:auto;margin-top:10px">
+      <table id="reportTable"><thead><tr>
+        <th>#</th><th>Adı</th><th>Sınıf</th><th>Depo</th><th>Bölüm</th><th>Stok</th><th>Fiyat</th><th>Durum</th><th>Tarih</th><th>Resim</th><th>İşlem</th>
+      </tr></thead><tbody></tbody></table>
+    </div>
+  </section>
+
+  <!-- YENİ GELİŞMİŞ RAPORLAR -->
+  <section id="gelismisrapor" class="card hidden">
+    <div class="flex">
+      <h2 style="margin:0">Gelişmiş Raporlar & Analiz</h2>
+      <div class="right">
+        <button class="btn-accent" onclick="generateAdvancedReports()">Raporları Yenile</button>
+        <button class="btn-primary" onclick="exportComprehensiveReport()">Detaylı PDF Rapor</button>
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">Aylık Satış</div>
+        <div class="stat-value" id="monthlySales">0 TL</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">En Çok Satan</div>
+        <div class="stat-value" id="topProduct">-</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Stok Devir Hızı</div>
+        <div class="stat-value" id="stockTurnover">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Kar Oranı</div>
+        <div class="stat-value" id="profitMargin">0%</div>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px">
+      <div class="card">
+        <h3>Satış Trendleri</h3>
+        <div class="chart-container">
+          <canvas id="salesTrendChart"></canvas>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Depo Dağılımı</h3>
+        <div class="chart-container">
+          <canvas id="depoDistributionChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:16px">
+      <div class="card">
+        <h3>En Çok Satan Ürünler</h3>
+        <table id="topProductsTable">
+          <thead><tr><th>#</th><th>Ürün Adı</th><th>Toplam Satış</th><th>Adet</th><th>Toplam Tutar</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- KONUMLAR -->
+  <section id="konumlar" class="card hidden">
+    <h2>Ürün Konumları</h2>
+    
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px">
+      <input id="konumSearch" type="text" placeholder="Örn: su, kola, yağ konum arama" style="flex:1" />
+      <button class="btn-accent" onclick="searchByName()">Ara</button>
+      <button onclick="clearKonumResults()">Temizle</button>
+    </div>
+
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px">
+      <div style="flex:1 1 240px">
+        <label>Depo Seç</label>
+        <select id="konumDepoSelect"></select>
+      </div>
+      <div style="flex:1 1 240px">
+        <label>Ürün/Bölüm Seç</label>
+        <select id="konumUrunSelect"></select>
+      </div>
+      <div style="flex:1 1 160px;display:flex;align-items:flex-end;gap:6px">
+        <button class="btn-accent" onclick="showStock()">Stoku Göster</button>
+      </div>
+    </div>
+
+    <div id="konumResults" style="margin-top:12px"></div>
+
+    <div style="margin-top:14px">
+      <h3>Kapasite Ayarları (Manuel değiştir)</h3>
+      <div id="kapasiteContainer" class="card"></div>
+    </div>
+  </section>
+
+  <!-- YENİ DEPO TRANSFER -->
+  <section id="depotransfer" class="card hidden">
+    <div class="flex">
+      <h2 style="margin:0">Depo Transfer İşlemleri</h2>
+      <button class="btn-accent" onclick="loadTransferableProducts()">Listeyi Yenile</button>
+    </div>
+
+    <div class="depo-transfer" style="padding:16px;margin-top:12px;border-radius:6px">
+      <h3>Transfer Formu</h3>
+      
+      <!-- Transfer Tipi Seçimi -->
+      <div style="margin-bottom:12px">
+        <label>Transfer Tipi</label>
+        <select id="transferType" class="transfer-type-select" onchange="toggleTransferType()">
+          <option value="internal">İç Transfer (Depo İçi)</option>
+          <option value="external">Dış Transfer (Dışarı Çıkış)</option>
+        </select>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;align-items:end">
+        <div>
+          <label>Ürün Seç</label>
+          <select id="transferProductSelect">
+            <option value="">-- Ürün seç--</option>
+          </select>
+        </div>
+        <div>
+          <label>Miktar</label>
+          <input id="transferQuantity" type="number" min="1" placeholder="Miktar" />
+        </div>
+        
+        <!-- Hedef Depo Alanı -->
+        <div id="targetDepoSection">
+          <label>Hedef Depo</label>
+          <select id="transferTargetDepo">
+            <option value="">-- Depo seç--</option>
+          </select>
+        </div>
+        
+        <!-- Dış Transfer Alanı -->
+        <div id="externalTransferSection" class="hidden">
+          <label>Hedef Yer / Açıklama</label>
+          <input id="externalTarget" type="text" placeholder="Örn: Şube A, Müşteri X, Tedarikçi Y..." />
+        </div>
+        
+        <div style="grid-column:1/-1">
+          <label>Açıklama</label>
+          <input id="transferDescription" type="text" placeholder="Transfer açıklaması..." />
+        </div>
+        <div>
+          <button class="btn-primary" onclick="executeTransfer()">Transferi Gerçekleştir</button>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:16px">
+      <h3>Transfer Geçmişi</h3>
+      <div style="margin-bottom:8px">
+        <button class="btn-accent" onclick="showAllTransfers()">Tümü</button>
+        <button class="btn-accent" onclick="showInternalTransfers()">İç Transferler</button>
+        <button class="btn-accent" onclick="showExternalTransfers()">Dış Transferler</button>
+      </div>
+      <table id="transferHistoryTable">
+        <thead>
+          <tr>
+            <th>Tarih</th><th>Ürün</th><th>Miktar</th><th>Tip</th>
+            <th>Kaynak</th><th>Hedef</th><th>Açıklama</th><th>Kullanıcı</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- GÜNCELENMİŞ: ÜRÜN SINIFLARI BÖLÜMÜ-->
+  <section id="siniflar" class="card hidden">
+    <div class="flex">
+      <h2 style="margin:0">Ürün Sınıfları</h2>
+      <div class="right">
+        <input id="sinifArama" type="text" placeholder="Sınıf veya ürün ara..." style="margin-right:8px" />
+        <button class="btn-primary" onclick="showYeniSinifModal()">Yeni Sınıf Ekle</button>
+      </div>
+    </div>
+
+    <div class="sinif-grid" id="sinifContainer">
+      <!-- Sınıf kartları burada oluşturulacak -->
+    </div>
+  </section>
+
+  <!-- GÜNCELENMİŞ: ÜRÜN RESİMLERİ BÖLÜMÜ-->
+  <section id="resimler" class="card hidden">
+    <div class="flex">
+      <h2 style="margin:0">Ürün Resimleri</h2>
+      <div class="right">
+        <button class="btn-primary" onclick="showResimEkleModal()">Yeni Resim Ekle</button>
+        <button class="btn-accent" onclick="renderResimler()">Listeyi Yenile</button>
+      </div>
+    </div>
+
+    <!-- Filtreleme -->
+    <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+      <input id="resimArama" type="text" placeholder="Ürün adı ile ara..." style="flex:1" />
+      <button class="btn-accent" onclick="filterResimler()">Ara</button>
+      <button onclick="clearResimFilter()">Temizle</button>
+    </div>
+
+    <!-- Ürün Resimleri Grid -->
+    <div id="resimlerContainer" class="resimler-grid" style="margin-top:16px"></div>
+  </section>
+
+  <!-- GÜNCELENMİŞ: İSTEK FORMU BÖLÜMÜ-->
+  <section id="istem" class="card hidden">
+    <div class="flex">
+      <h2 style="margin:0">Ürün İstek Formu</h2>
+      <div class="right">
+        <button class="btn-primary" onclick="istemYap()">İstek Yap</button>
+        <button class="btn-accent" onclick="renderIstemListesi()">Listeyi Yenile</button>
+      </div>
+    </div>
+
+    <!-- İstek Formu -->
+    <div class="depo-transfer" style="padding:16px;margin-top:12px;border-radius:6px">
+      <h3>Yeni Ürün İsteği</h3>
+      
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px">
+        <div>
+          <label>Ürün Adı *</label>
+          <input id="istemUrunAdi" type="text" placeholder="İstenen ürün adı" list="urunListesi" />
+          <datalist id="urunListesi"></datalist>
+        </div>
+        <div>
+          <label>Ürün Sınıfı</label>
+          <input id="istemSinif" type="text" placeholder="Ürün sınıfı" list="sinifListesi" />
+          <datalist id="sinifListesi"></datalist>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:12px">
+        <div>
+          <label>Miktar *</label>
+          <input id="istemMiktar" type="number" min="1" placeholder="Kaç adet" />
+        </div>
+        <div>
+          <label>İstenen Tarih</label>
+          <input id="istemTarih" type="date" />
+        </div>
+        <div>
+          <label>Öncelik</label>
+          <select id="istemOncelik">
+            <option value="normal">Normal</option>
+            <option value="acil">Acil</option>
+            <option value="kritik">Kritik</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px">
+        <div>
+          <label>İsteyen Kişi/Departman *</label>
+          <input id="istemYapan" type="text" placeholder="Örn: Ahmet Yılmaz, Satış Departmanı" />
+        </div>
+        <div>
+          <label>İletişim</label>
+          <input id="istemIletisim" type="text" placeholder="Telefon veya e-posta" />
+        </div>
+      </div>
+
+      <div style="margin-bottom:12px">
+        <label>Adres / Teslimat Bilgileri *</label>
+        <textarea id="istemAdres" rows="3" placeholder="Teslimat adresi veya lokasyon bilgileri..."></textarea>
+      </div>
+
+      <div style="margin-bottom:12px">
+        <label>Açıklama / Notlar</label>
+        <textarea id="istemAciklama" rows="2" placeholder="Ek açıklamalar..."></textarea>
+      </div>
+
+      <div>
+        <button class="btn-primary" onclick="kaydetIstem()">İsteği Kaydet</button>
+        <button onclick="temizleIstemFormu()" style="margin-left:8px">Formu Temizle</button>
+      </div>
+    </div>
+
+    <!-- İstek Listesi -->
+    <div style="margin-top:20px">
+      <h3>Kayıtlı İstekler</h3>
+      
+      <div style="margin-bottom:12px;display:flex;gap:8px;flex-wrap:wrap">
+        <input id="istemArama" type="text" placeholder="İstek arama..." style="flex:1" />
+        <button class="btn-accent" onclick="filterIstemler()">Ara</button>
+        <button onclick="clearIstemFilter()">Temizle</button>
+        <select id="istemDurumFilter" onchange="filterIstemler()">
+          <option value="tumu">Tümü</option>
+          <option value="bekliyor">Bekleyen</option>
+          <option value="onaylandi">Onaylanan</option>
+          <option value="reddedildi">Reddedilen</option>
+          <option value="tamamlandi">Tamamlanan</option>
+        </select>
+      </div>
+
+      <div style="overflow:auto">
+        <table id="istemListesiTable">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Ürün Adı</th>
+              <th>Sınıf</th>
+              <th>Miktar</th>
+              <th>İsteyen</th>
+              <th>Tarih</th>
+              <th>Öncelik</th>
+              <th>Durum</th>
+              <th>İşlem</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="subeler" class="card hidden"><h2>Mal Verilen Şubeler</h2></section>
+
+  <!-- YENİ KULLANICI YÖNETİMİ-->
+  <section id="kullanicilar" class="card hidden">
+    <div class="flex">
+      <h2 style="margin:0">Kullanıcı Yönetimi</h2>
+      <div class="right">
+        <button class="btn-primary" onclick="showUserModal()">Yeni Kullanıcı</button>
+      </div>
+    </div>
+
+    <div style="margin-top:12px">
+      <table id="usersTable">
+        <thead>
+          <tr><th>#</th><th>Kullanıcı Adı</th><th>Ad Soyad</th><th>Rol</th><th>Son Giriş</th><th>Durum</th><th>İşlem</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+
+<!-- Yeni Sınıf Ekleme Modal -->
+<div id="yeniSinifModal" class="modal-overlay hidden">
+  <div class="modal-content">
+    <h3>Yeni Ürün Sınıfı Ekle</h3>
+    <div style="display:flex;flex-direction:column;gap:12px;margin-top:12px">
+      <div>
+        <label>Sınıf Adı</label>
+        <input id="yeniSinifAdi" type="text" placeholder="Örn: İçecekler, Temizlik Ürünleri..." />
+      </div>
+      <div>
+        <label>Açıklama (opsiyonel)</label>
+        <textarea id="yeniSinifAciklama" rows="3" placeholder="Sınıf açıklaması..."></textarea>
+      </div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px">
+        <button onclick="hideYeniSinifModal()">İptal</button>
+        <button class="btn-primary" onclick="yeniSinifEkle()">Kaydet</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Resim Ekleme Modal -->
+<div id="resimEkleModal" class="modal-overlay hidden">
+  <div class="modal-content">
+    <h3>Yeni Ürün Resmi Ekle</h3>
+    <div style="display:flex;flex-direction:column;gap:12px;margin-top:12px">
+      
+      <div>
+        <label>Ürün Adı *</label>
+        <input id="resimUrunAdi" type="text" placeholder="Ürün adı" />
+      </div>
+      
+      <div style="display:flex;gap:12px">
+        <div style="flex:1">
+          <label>Stok *</label>
+          <input id="resimStok" type="number" min="0" value="0" />
+        </div>
+        <div style="flex:1">
+          <label>Fiyat</label>
+          <input id="resimFiyat" type="text" placeholder="Fiyat" />
+        </div>
+      </div>
+      
+      <div>
+        <label>Sınıf</label>
+        <input id="resimSinif" type="text" placeholder="Sınıf" list="resimSinifList" />
+        <datalist id="resimSinifList"></datalist>
+      </div>
+      
+      <div style="display:flex;gap:12px">
+        <div style="flex:1">
+          <label>Depo *</label>
+          <select id="resimDepoSelect">
+            <option value="">-- Depo seç--</option>
+          </select>
+        </div>
+        <div style="flex:1">
+          <label>Bölüm *</label>
+          <select id="resimBolumSelect">
+            <option value="">-- Bölüm seç--</option>
+          </select>
+        </div>
+      </div>
+      
+      <div>
+        <label>Açıklama</label>
+        <textarea id="resimAciklama" rows="3" placeholder="Ürün açıklaması..."></textarea>
+      </div>
+      
+      <div>
+        <label>Resim</label>
+        <input id="resimDosya" type="file" accept="image/*" />
+        <img id="resimOnizleme" class="thumb" alt="önizleme" style="margin-top:8px">
+      </div>
+      
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px">
+        <button onclick="hideResimEkleModal()">İptal</button>
+        <button class="btn-primary" onclick="resimEkle()">Kaydet</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Kullanıcı Modal -->
+<div id="userModal" class="modal-overlay hidden">
+  <div class="modal-content">
+    <h3 id="userModalTitle">Yeni Kullanıcı Ekle</h3>
+    <div style="display:flex;flex-direction:column;gap:12px;margin-top:12px">
+      <div>
+        <label>Kullanıcı Adı</label>
+        <input id="modalUsername" type="text" placeholder="kullanici_adi" />
+      </div>
+      <div>
+        <label>Şifre</label>
+        <input id="modalPassword" type="password" placeholder="Şifre" />
+      </div>
+      <div>
+        <label>Ad Soyad</label>
+        <input id="modalFullname" type="text" placeholder="Ad Soyad" />
+      </div>
+      <div>
+        <label>Rol</label>
+        <select id="modalRole">
+          <option value="viewer">Görüntüleyici</option>
+          <option value="manager">Yönetici</option>
+          <option value="admin">Super Admin</option>
+        </select>
+      </div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px">
+        <button onclick="hideUserModal()">İptal</button>
+        <button class="btn-primary" onclick="saveUser()">Kaydet</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Kütüphaneler -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.5.29/dist/jspdf.plugin.autotable.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+<script>
+// ==================== GENİŞLETİLMİŞ KONFİGÜRASYON ====================
+const DEPO_MAP = {
+  "Meşrubatlar Deposu":[
+    {code:"M1", name:"Sular", keywords:["su","mineral"], capacity:1000},
+    {code:"M2", name:"Gazlı içecekler", keywords:["kola","fanta","gazlı"], capacity:800},
+    {code:"M3", name:"Soğuk içecekler", keywords:["ice","cold","soğuk"], capacity:700}
+  ],
+  "Temizlik Ürünleri":[
+    {code:"T1", name:"Katı ürünler", keywords:["sabun","bez"], capacity:400},
+    {code:"T2", name:"Sıvı ürünler", keywords:["deterjan","şampuan"], capacity:500}
+  ],
+  "Kuru Gıdalar":[
+    {code:"K1", name:"Kuru gıdalar", keywords:["un","pirinç","şeker"], capacity:900},
+    {code:"K2", name:"Yağlar", keywords:["yağ"], capacity:600},
+    {code:"K3", name:"Aburcuburlar", keywords:["cips","çikolata"], capacity:500}
+  ],
+  "Giysi Deposu":[ {code:"G1", name:"G1", keywords:["tişört","gömlek"], capacity:300} ],
+  "Soğuk Hava Deposu":[
+    {code:"M1", name:"Meyve & Sebze - M1", keywords:["elma","muz"], capacity:300},
+    {code:"D1", name:"Dondurulmuş - D1", keywords:["dondurma"], capacity:200},
+    {code:"E1", name:"Et & Süt - E1", keywords:["et","süt"], capacity:400}
+  ]
+};
+
+// ==================== GENİŞLETİLMİŞ STATE ====================
+let PRODUCTS = JSON.parse(localStorage.getItem('ck_products_v5') || '[]');
+let SUBELER = JSON.parse(localStorage.getItem('ck_subeler_v1') || '[]');
+let USERS = JSON.parse(localStorage.getItem('ck_users_v1') || '[]');
+let TRANSFER_HISTORY = JSON.parse(localStorage.getItem('ck_transfers_v1') || '[]');
+let ISTEMLER = JSON.parse(localStorage.getItem('ck_istemler_v1') || '[]');
+let CURRENT_USER = null;
+let CAPACITY_MAP = {};
+let CURRENT_TRANSFER_FILTER = 'all';
+
+// Kapasite map'i başlat
+for(const dep of Object.keys(DEPO_MAP)){
+  DEPO_MAP[dep].forEach(b=> CAPACITY_MAP[`${dep}||${b.code}`] = b.capacity );
+}
+
+// Varsayılan admin kullanıcı
+if(USERS.length === 0) {
+  USERS = [
+    {
+      id: 1,
+      username: "admin",
+      password: "admin123",
+      fullname: "Sistem Yöneticisi",
+      role: "admin",
+      lastLogin: new Date().toISOString(),
+      isActive: true
+    }
+  ];
+  persistUsers();
+}
+
+// ==================== YARDIMCI FONKSİYONLAR ====================
+
+// Türkçe karakterleri destekleyen escapeHtml fonksiyonu
+function escapeHtml(text) {
+    if (text == null) return '';
+    return String(text)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+}
+
+// Türkçe karakter normalizasyonu
+function normalizeTurkishText(text) {
+    if (!text) return '';
+    return text
+        .replace(/ı/g, 'i')
+        .replace(/İ/g, 'I')
+        .replace(/ğ/g, 'g')
+        .replace(/Ğ/g, 'G')
+        .replace(/ü/g, 'u')
+        .replace(/Ü/g, 'U')
+        .replace(/ş/g, 's')
+        .replace(/Ş/g, 'S')
+        .replace(/ö/g, 'o')
+        .replace(/Ö/g, 'O')
+        .replace(/ç/g, 'c')
+        .replace(/Ç/g, 'C');
+}
+
+// Türkçe arama desteği
+function turkishContains(haystack, needle) {
+    if (!haystack || !needle) return false;
+    
+    const normalizedHaystack = normalizeTurkishText(haystack.toLowerCase());
+    const normalizedNeedle = normalizeTurkishText(needle.toLowerCase());
+    
+    return normalizedHaystack.includes(normalizedNeedle);
+}
+
+// Sayı formatlama (ondalık ayracı virgül yapma)
+function toTurkishLocale(number) {
+    return number.toString().replace('.', ',');
+}
+
+// Bildirim göster
+function showNotification(message, type = 'info') {
+    const notification = document.createElement('div');
+    notification.className = `notification ${type}`;
+    notification.textContent = message;
+    
+    document.body.appendChild(notification);
+    
+    setTimeout(() => {
+        notification.remove();
+    }, 5000);
+}
+
+// Basit şifre hash'leme (gerçek uygulamada daha güvenli bir yöntem kullanılmalı)
+function simpleHash(str) {
+    let hash = 0;
+    for (let i = 0; i < str.length; i++) {
+        const char = str.charCodeAt(i);
+        hash = ((hash << 5) - hash) + char;
+        hash = hash & hash;
+    }
+    return hash.toString();
+}
+
+// Resim sıkıştırma
+function compressImage(file, maxWidth = 200, maxHeight = 200, quality = 0.7) {
+    return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.readAsDataURL(file);
+        reader.onload = (event) => {
+            const img = new Image();
+            img.src = event.target.result;
+            img.onload = () => {
+                const canvas = document.createElement('canvas');
+                let width = img.width;
+                let height = img.height;
+
+                if (width > height) {
+                    if (width > maxWidth) {
+                        height *= maxWidth / width;
+                        width = maxWidth;
+                    }
+                } else {
+                    if (height > maxHeight) {
+                        width *= maxHeight / height;
+                        height = maxHeight;
+                    }
+                }
+
+                canvas.width = width;
+                canvas.height = height;
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(img, 0, 0, width, height);
+                resolve(canvas.toDataURL('image/jpeg', quality));
+            };
+            img.onerror = reject;
+        };
+        reader.onerror = reject;
+    });
+}
+
+// Veri doğrulama
+function validateProduct(data) {
+    const errors = [];
+    
+    if (!data.adi?.trim()) errors.push('Ürün adı zorunludur');
+    if (isNaN(data.stok) || data.stok < 0) errors.push('Geçersiz stok miktarı');
+    if (!data.depo) errors.push('Depo seçimi zorunludur');
+    if (!data.bolCode) errors.push('Bölüm seçimi zorunludur');
+    
+    // Fiyat validasyonu
+    const price = parseFloat(data.fiyat);
+    if (isNaN(price) || price < 0) errors.push('Geçersiz fiyat');
+    
+    return errors;
+}
+
+// ==================== GİRİŞ FONKSİYONLARI ====================
+function login() {
+    const username = document.getElementById('loginUsername').value;
+    const password = document.getElementById('loginPassword').value;
+    
+    if (!username || !password) {
+        showNotification('Lütfen kullanıcı adı ve şifre giriniz!', 'warning');
+        return;
+    }
+    
+    const user = USERS.find(u => u.username === username && u.password === password && u.isActive);
+    
+    if(user) {
+        CURRENT_USER = user;
+        user.lastLogin = new Date().toISOString();
+        persistUsers();
+        
+        // Giriş ekranını gizle, ana uygulamayı göster
+        document.getElementById('loginScreen').style.display = 'none';
+        document.getElementById('currentUser').textContent = `Kullanıcı: ${user.fullname} (${getRoleName(user.role)})`;
+        updateUIForUserRole();
+        init();
+        show('ana');
+        showNotification(`Hoş geldiniz, ${user.fullname}!`, 'success');
+    } else {
+        showNotification('Kullanıcı adı veya şifre hatalı!', 'error');
+    }
+}
+
+function logout() {
+    if(confirm('Çıkış yapmak istediğinize emin misiniz?')) {
+        CURRENT_USER = null;
+        document.getElementById('loginScreen').style.display = 'flex';
+        document.getElementById('currentUser').textContent = 'Kullanıcı: Yükleniyor...';
+        
+        // Formları temizle
+        document.getElementById('loginUsername').value = 'admin';
+        document.getElementById('loginPassword').value = 'admin123';
+    }
+}
+
+function getRoleName(role) {
+    const roles = {
+        'admin': 'Super Admin',
+        'manager': 'Yönetici',
+        'viewer': 'Görüntüleyici'
+    };
+    return roles[role] || role;
+}
+
+function updateUIForUserRole() {
+    const canEdit = CURRENT_USER && (CURRENT_USER.role === 'admin' || CURRENT_USER.role === 'manager');
+    const canManageUsers = CURRENT_USER && CURRENT_USER.role === 'admin';
+    
+    // Butonları göster/gizle
+    const actionHeaders = document.querySelectorAll('#actionsHeader');
+    actionHeaders.forEach(header => {
+        header.style.display = canEdit ? 'table-cell' : 'none';
+    });
+    
+    // Kullanıcı yönetimi sekmesi
+    const userTab = document.getElementById('kullaniciYonetimiTab');
+    if(userTab) userTab.style.display = canManageUsers ? 'block' : 'none';
+    
+    // Tümünü temizle butonu
+    const clearAllBtn = document.getElementById('clearAllBtn');
+    if(clearAllBtn) clearAllBtn.style.display = canManageUsers ? 'inline-block' : 'none';
+}
+
+// ==================== TEMEL FONKSİYONLAR ====================
+let editId = null;
+
+function init(){
+    // Türkçe locale için tarayıcı ayarı
+    document.documentElement.lang = 'tr';
+    
+    if(!CURRENT_USER) {
+        document.getElementById('loginScreen').style.display = 'flex';
+        return;
+    }
+    
+    // Transfer tipi başlangıç ayarı
+    toggleTransferType();
+    
+    // doldur depo select
+    const depoSelect = document.getElementById('depoSelect');
+    if(depoSelect) {
+        depoSelect.innerHTML = '';
+        Object.keys(DEPO_MAP).forEach(dep=>{
+            const o = document.createElement('option'); o.value = dep; o.textContent = dep; depoSelect.appendChild(o);
+        });
+        fillBolumForDepo(depoSelect.value);
+        depoSelect.addEventListener('change', e => fillBolumForDepo(e.target.value));
+    }
+
+    // resim önizleme
+    const resimInput = document.getElementById('resimInput');
+    const resimPreview = document.getElementById('resimPreview');
+    if(resimInput && resimPreview){
+        resimInput.addEventListener('change', e=>{
+            const f = e.target.files[0];
+            if(!f){ resimPreview.style.display='none'; resimPreview.src=''; return; }
+            const r = new FileReader();
+            r.onload = ev => { resimPreview.src = ev.target.result; resimPreview.style.display = 'block'; };
+            r.readAsDataURL(f);
+        });
+    }
+
+    // konum dropdownlar
+    fillKonumDepoSelect();
+    const konumDepoSelect = document.getElementById('konumDepoSelect');
+    if(konumDepoSelect) {
+        konumDepoSelect.addEventListener('change', fillKonumUrunSelect);
+    }
+
+    setTodayIfEmpty();
+    renderCapacitySettings();
+    updateMainTable();
+    renderReport();
+    updateStats();
+
+    // şubeler init
+    setTodayIfEmptySube();
+    renderSubeTable();
+
+    // render resimler area initially so menu shows something right away
+    renderResimler();
+    
+    // Sınıfları render et
+    renderSiniflar();
+    
+    // Event delegation için event listener'ları ekle
+    setupEventDelegation();
+    
+    // Sınıf arama input'una event listener ekle
+    const sinifAramaInput = document.getElementById('sinifArama');
+    if (sinifAramaInput) {
+        sinifAramaInput.addEventListener('input', renderSiniflar);
+    }
+
+    // İstek formu datalist'lerini güncelle
+    updateIstemDataLists();
+}
+
+function fillBolumForDepo(dep){
+    const bolumSelect = document.getElementById('bolumSelect');
+    if(!bolumSelect) return;
+    
+    bolumSelect.innerHTML = '';
+    const arr = DEPO_MAP[dep] || [];
+    arr.forEach(b=>{
+        const o = document.createElement('option'); o.value = `${b.code}||${b.name}`; o.textContent = `${b.code} - ${b.name}`; bolumSelect.appendChild(o);
+    });
+}
+
+function setupEventDelegation() {
+    // Ana tablo için event delegation
+    const mainTable = document.querySelector('#mainTable');
+    if(mainTable) {
+        mainTable.addEventListener('click', function(e) {
+            const target = e.target;
+            if (target.classList.contains('btn-danger')) {
+                const id = target.getAttribute('data-id');
+                if (id) deleteItem(id);
+            } else if (target.classList.contains('btn-accent')) {
+                const id = target.getAttribute('data-id');
+                if (id) editItem(id);
+            }
+        });
+    }
+
+    // Rapor tablosu için event delegation
+    const reportTable = document.querySelector('#reportTable');
+    if(reportTable) {
+        reportTable.addEventListener('click', function(e) {
+            const target = e.target;
+            if (target.classList.contains('btn-danger')) {
+                const id = target.getAttribute('data-id');
+                if (id) deleteItem(id);
+            } else if (target.classList.contains('btn-accent')) {
+                const id = target.getAttribute('data-id');
+                if (id) editItem(id);
+            }
+        });
+    }
+}
+
+// Date helpers
+function setTodayIfEmpty(){ 
+    const tarihInput = document.getElementById('tarihInput');
+    if(tarihInput && !tarihInput.value){ 
+        const d = new Date(); 
+        const yyyy=d.getFullYear(), mm=String(d.getMonth()+1).padStart(2,'0'), dd=String(d.getDate()).padStart(2,'0'); 
+        tarihInput.value = `${yyyy}-${mm}-${dd}`; 
+    } 
+}
+
+function setNow(){ 
+    const d=new Date(); 
+    const yyyy=d.getFullYear(), mm=String(d.getMonth()+1).padStart(2,'0'), dd=String(d.getDate()).padStart(2,'0'); 
+    const tarihInput = document.getElementById('tarihInput');
+    if(tarihInput) tarihInput.value = `${yyyy}-${mm}-${dd}`; 
+}
+
+function setTodayIfEmptySube(){ 
+    const subeTarih = document.getElementById('subeTarih');
+    if(subeTarih && !subeTarih.value){ 
+        const d = new Date(); 
+        const yyyy=d.getFullYear(), mm=String(d.getMonth()+1).padStart(2,'0'), dd=String(d.getDate()).padStart(2,'0'); 
+        subeTarih.value = `${yyyy}-${mm}-${dd}`; 
+    } 
+}
+
+function suggestLocationFromName(){
+    const nameInput = document.getElementById('adi');
+    if(!nameInput) return;
+    
+    const name = (nameInput.value || '').toLowerCase();
+    if(!name) return;
+    for(const dep of Object.keys(DEPO_MAP)){
+        for(const b of DEPO_MAP[dep]){
+            for(const kw of (b.keywords||[])){
+                if(!kw) continue;
+                if(name.includes(kw.toLowerCase())){
+                    const depoSelect = document.getElementById('depoSelect');
+                    if(depoSelect) depoSelect.value = dep;
+                    fillBolumForDepo(dep);
+                    const bolumSelect = document.getElementById('bolumSelect');
+                    if(bolumSelect) bolumSelect.value = `${b.code}||${b.name}`;
+                    return;
+                }
+            }
+        }
+    }
+}
+
+async function saveAs(mode){
+    if(!CURRENT_USER) {
+        showNotification('Önce giriş yapmalısınız!', 'error');
+        return;
+    }
+    
+    const adi = document.getElementById('adi')?.value || '';
+    const sinif = document.getElementById('sinif')?.value || '';
+    const depoSelect = document.getElementById('depoSelect');
+    const bolumSelect = document.getElementById('bolumSelect');
+    const stok = Number(document.getElementById('stok')?.value) || 0;
+    const fiyat = document.getElementById('fiyat')?.value || '';
+    const tarih = document.getElementById('tarihInput')?.value || '';
+    const resimInput = document.getElementById('resimInput');
+    const resimPreview = document.getElementById('resimPreview');
+    const aciklama = document.getElementById('aciklama')?.value || '';
+
+    if(!adi || !depoSelect?.value || !bolumSelect?.value){ 
+        showNotification('Lütfen ürün adı, depo ve bölüm bilgilerini doldurun.', 'warning'); 
+        return; 
+    }
+
+    // Doğrulama
+    const validationErrors = validateProduct({
+        adi, stok, depo: depoSelect.value, bolCode: bolumSelect.value.split('||')[0], fiyat
+    });
+    
+    if (validationErrors.length > 0) {
+        showNotification('Hatalar: ' + validationErrors.join(', '), 'error');
+        return;
+    }
+
+    const depo = depoSelect.value;
+    const bolParts = bolumSelect.value.split('||');
+    const bolCode = bolParts[0] || '';
+    const bolName = bolParts[1] || '';
+
+    // hesapla mevcut stok (düzenleme moduysa düzenlenen ürün hariç)
+    let currentStockInSection = PRODUCTS
+        .filter(p => p.depo === depo && p.bolCode === bolCode && (editId ? p.id !== editId : true))
+        .reduce((s,p) => s + Number(p.stok || 0), 0);
+
+    const capacityKey = `${depo}||${bolCode}`;
+    const capacity = CAPACITY_MAP[capacityKey] ?? Infinity;
+
+    if(mode === 'stok' && (currentStockInSection + stok) > capacity){
+        showNotification(`Bu bölümün kapasitesi aşılıyor!\nDepo/Bölüm: ${depo} / ${bolCode}-${bolName}\nMevcut stok (bu bölüm): ${currentStockInSection}\nKapasite: ${capacity}\n(Girmeye çalıştığınız: ${stok})`, 'error');
+        return;
+    }
+
+    // Resim işleme
+    let resim = '';
+    if (resimInput && resimInput.files[0]) {
+        try {
+            resim = await compressImage(resimInput.files[0]);
+        } catch (error) {
+            console.error('Resim sıkıştırma hatası:', error);
+            showNotification('Resim yüklenirken hata oluştu!', 'error');
+            return;
+        }
+    } else if (resimPreview && resimPreview.src) {
+        resim = resimPreview.src;
+    }
+
+    if(editId){
+        // güncelle
+        const idx = PRODUCTS.findIndex(p => p.id === editId);
+        if(idx !== -1){
+            PRODUCTS[idx] = { id: editId, adi, sinif, depo, bolCode, bolName, stok, fiyat, type: mode, tarih, resim, aciklama };
+            editId = null;
+            const saveBtn = document.getElementById('saveBtn');
+            if(saveBtn) saveBtn.textContent = 'Ekle (Stok)';
+            showNotification('Ürün başarıyla güncellendi!', 'success');
+        }
+    } else {
+        // yeni ekle
+        const id = Date.now() + Math.floor(Math.random()*9999);
+        PRODUCTS.push({ id, adi, sinif, depo, bolCode, bolName, stok, fiyat, type: mode, tarih, resim, aciklama });
+        showNotification('Ürün başarıyla eklendi!', 'success');
+    }
+
+    persist();
+    updateMainTable();
+    renderReport();
+    updateStats();
+    renderSiniflar(); // Sınıfları güncelle
+    renderResimler(); // Resimleri güncelle
+    resetForm();
+}
+
+function updateMainTable(){
+    const tbody = document.querySelector('#mainTable tbody');
+    if(!tbody) return;
+    
+    tbody.innerHTML = '';
+    PRODUCTS.forEach((p, i) => {
+        const tr = document.createElement('tr');
+        // Stok durumuna göre class ekle
+        const stockClass = (Number(p.stok) || 0) < 5 ? 'stok-kritik' : (Number(p.stok) || 0) < 10 ? 'stok-dusuk' : '';
+        
+        tr.innerHTML = `
+            <td>${i+1}</td>
+            <td>${escapeHtml(p.adi)}</td>
+            <td>${escapeHtml(p.sinif || '')}</td>
+            <td>${escapeHtml(p.depo)}</td>
+            <td>${escapeHtml(p.bolCode)} - ${escapeHtml(p.bolName)}</td>
+            <td class="${stockClass}">${p.stok}</td>
+            <td>${escapeHtml(p.fiyat)}</td>
+            <td>${escapeHtml(p.type)}</td>
+            <td>${escapeHtml(p.tarih || '')}</td>
+            <td>${p.resim ? '<img src="'+p.resim+'" class="thumb">' : '-'}</td>
+            <td>
+                <button class="btn-accent" data-id="${p.id}">Düzenle</button>
+                <button class="btn-danger" data-id="${p.id}">Sil</button>
+            </td>`;
+        tbody.appendChild(tr);
+    });
+}
+
+function deleteItem(id){
+    if(!CURRENT_USER) {
+        showNotification('Önce giriş yapmalısınız!', 'error');
+        return;
+    }
+    
+    // ID'yi number'a çevir (string gelirse)
+    const numId = typeof id === 'string' ? parseInt(id) : id;
+    
+    if(!confirm('Bu ürünü silmek istediğinize emin misiniz?')) return;
+    PRODUCTS = PRODUCTS.filter(p => p.id !== numId);
+    persist();
+    updateMainTable();
+    renderReport();
+    updateStats();
+    renderSiniflar(); // Sınıfları güncelle
+    renderResimler(); // Resimleri güncelle
+    showNotification('Ürün başarıyla silindi!', 'success');
+}
+
+function editItem(id){
+    if(!CURRENT_USER) {
+        showNotification('Önce giriş yapmalısınız!', 'error');
+        return;
+    }
+    
+    // ID'yi number'a çevir (string gelirse)
+    const numId = typeof id === 'string' ? parseInt(id) : id;
+    
+    const p = PRODUCTS.find(x => x.id === numId);
+    if(!p) return;
+    editId = numId;
+    document.getElementById('adi').value = p.adi;
+    document.getElementById('sinif').value = p.sinif;
+    document.getElementById('stok').value = p.stok;
+    document.getElementById('fiyat').value = p.fiyat;
+    document.getElementById('tarihInput').value = p.tarih || '';
+    document.getElementById('aciklama').value = p.aciklama || '';
+    const resimPreview = document.getElementById('resimPreview');
+    if(p.resim){ resimPreview.src = p.resim; resimPreview.style.display = 'block'; } else { resimPreview.style.display = 'none'; }
+    const depoSelect = document.getElementById('depoSelect');
+    if(depoSelect) depoSelect.value = p.depo;
+    fillBolumForDepo(p.depo);
+    const bolumSelect = document.getElementById('bolumSelect');
+    if(bolumSelect) bolumSelect.value = `${p.bolCode}||${p.bolName}`;
+    const saveBtn = document.getElementById('saveBtn');
+    if(saveBtn) saveBtn.textContent = 'Güncelle';
+    
+    // Ekle/Çıkar sekmesine geç
+    show('eklecikar');
+    showNotification('Ürün düzenleme moduna geçildi', 'info');
+}
+
+function cancelEdit(){ 
+    editId = null; 
+    const saveBtn = document.getElementById('saveBtn');
+    if(saveBtn) saveBtn.textContent = 'Ekle (Stok)'; 
+    resetForm(); 
+    showNotification('Düzenleme iptal edildi', 'info');
+}
+
+function filterSearch(){
+    const searchInput = document.getElementById('search');
+    if(!searchInput) return;
+    
+    const term = (searchInput.value || '').trim();
+    const tbody = document.querySelector('#mainTable tbody');
+    if(!tbody) return;
+    
+    tbody.innerHTML = '';
+    
+    const filteredProducts = term ? 
+        PRODUCTS.filter(p => turkishContains(p.adi, term)) : 
+        PRODUCTS;
+    
+    filteredProducts.forEach((p, i) => {
+        const stockClass = (Number(p.stok) || 0) < 5 ? 'stok-kritik' : (Number(p.stok) || 0) < 10 ? 'stok-dusuk' : '';
+        
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+            <td>${i+1}</td>
+            <td>${escapeHtml(p.adi)}</td>
+            <td>${escapeHtml(p.sinif||'')}</td>
+            <td>${escapeHtml(p.depo)}</td>
+            <td>${escapeHtml(p.bolCode)} - ${escapeHtml(p.bolName)}</td>
+            <td class="${stockClass}">${p.stok}</td>
+            <td>${escapeHtml(p.fiyat)}</td>
+            <td>${escapeHtml(p.type)}</td>
+            <td>${escapeHtml(p.tarih||'')}</td>
+            <td>${p.resim ? '<img src="'+p.resim+'" class="thumb">' : '-'}</td>
+            <td>
+                <button class="btn-accent" data-id="${p.id}">Düzenle</button>
+                <button class="btn-danger" data-id="${p.id}">Sil</button>
+            </td>`;
+        tbody.appendChild(tr);
+    });
+}
+
+function renderReport(){
+    const tbody = document.querySelector('#reportTable tbody');
+    if(!tbody) return;
+    
+    tbody.innerHTML = '';
+    PRODUCTS.forEach((p,i)=> {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td>${i+1}</td>
+            <td>${escapeHtml(p.adi)}</td>
+            <td>${escapeHtml(p.sinif||'')}</td>
+            <td>${escapeHtml(p.depo)}</td>
+            <td>${escapeHtml(p.bolCode)} - ${escapeHtml(p.bolName)}</td>
+            <td>${p.stok}</td>
+            <td>${escapeHtml(p.fiyat)}</td>
+            <td>${escapeHtml(p.type)}</td>
+            <td>${escapeHtml(p.tarih||'')}</td>
+            <td>${p.resim ? '<img src="'+p.resim+'" class="thumb">' : '-'}</td>
+            <td>
+                <button class="btn-accent" data-id="${p.id}">Düzenle</button>
+                <button class="btn-danger" data-id="${p.id}">Sil</button>
+            </td>`;
+        tbody.appendChild(tr);
+    });
+}
+
+function fillKonumDepoSelect(){
+    const konumDepoSelect = document.getElementById('konumDepoSelect');
+    if(!konumDepoSelect) return;
+    
+    konumDepoSelect.innerHTML = '<option value="">-- Depo seç--</option>';
+    Object.keys(DEPO_MAP).forEach(dep => {
+        const o = document.createElement('option'); o.value = dep; o.textContent = dep; konumDepoSelect.appendChild(o);
+    });
+    fillKonumUrunSelect();
+}
+
+function fillKonumUrunSelect(){
+    const konumUrunSelect = document.getElementById('konumUrunSelect');
+    if(!konumUrunSelect) return;
+    
+    konumUrunSelect.innerHTML = '<option value="">-- Bölüm seç--</option>';
+    const konumDepoSelect = document.getElementById('konumDepoSelect');
+    const dep = konumDepoSelect?.value;
+    if(!dep) return;
+    DEPO_MAP[dep].forEach(b => {
+        const o = document.createElement('option'); o.value = b.code; o.textContent = `${b.code} - ${b.name}`; konumUrunSelect.appendChild(o);
+    });
+}
+
+function searchByName(){
+    const konumSearch = document.getElementById('konumSearch');
+    const konumDepoSelect = document.getElementById('konumDepoSelect');
+    const konumUrunSelect = document.getElementById('konumUrunSelect');
+    
+    const q = konumSearch?.value || '';
+    const dep = konumDepoSelect?.value;
+    const bol = konumUrunSelect?.value;
+    const out = document.getElementById('konumResults');
+    if(!out) return;
+    
+    out.innerHTML = '';
+    let results = PRODUCTS.slice();
+    if(dep) results = results.filter(p => p.depo === dep);
+    if(bol) results = results.filter(p => p.bolCode === bol);
+    if(q) results = results.filter(p => turkishContains(p.adi, q));
+    
+    if(!results.length){ 
+        out.innerHTML = '<div class="muted">Eşleşme bulunamadı</div>'; 
+        return; 
+    }
+    
+    // aggregate by depo+bol
+    const agg = {};
+    results.forEach(r => {
+        const key = `${r.depo}||${r.bolCode}`;
+        if(!agg[key]) agg[key] = { depo: r.depo, bolCode: r.bolCode, bolName: r.bolName, total:0, items:[] };
+        agg[key].total += Number(r.stok || 0);
+        agg[key].items.push(r);
+    });
+    
+    for(const key of Object.keys(agg)){
+        const g = agg[key];
+        const box = document.createElement('div');
+        box.className = 'card';
+        let html = `<strong>${escapeHtml(g.depo)}</strong> — <em>${escapeHtml(g.bolCode+' - '+g.bolName)}</em>
+            <div class="small muted">Toplam stok: <strong>${g.total}</strong> / Kapasite: <strong>${CAPACITY_MAP[`${g.depo}||${g.bolCode}`] ?? '—'}</strong></div>
+            <table style="margin-top:8px"><thead><tr><th>#</th><th>Ürün</th><th>Stok</th><th>Fiyat</th><th>Tarih</th></tr></thead><tbody>`;
+        html += g.items.map((it, idx) => `<tr><td>${idx+1}</td><td>${escapeHtml(it.adi)}</td><td>${it.stok}</td><td>${escapeHtml(it.fiyat)}</td><td>${escapeHtml(it.tarih||'-')}</td></tr>`).join('');
+        html += `</tbody></table>`;
+        box.innerHTML = html;
+        out.appendChild(box);
+    }
+}
+
+function showStock(){ searchByName(); }
+
+function clearKonumResults(){ 
+    const konumSearch = document.getElementById('konumSearch');
+    if(konumSearch) konumSearch.value=''; 
+    const konumResults = document.getElementById('konumResults');
+    if(konumResults) konumResults.innerHTML = ''; 
+}
+
+function renderCapacitySettings(){
+    const kapasiteContainer = document.getElementById('kapasiteContainer');
+    if(!kapasiteContainer) return;
+    
+    kapasiteContainer.innerHTML = '';
+    Object.keys(DEPO_MAP).forEach(dep=>{
+        const section = document.createElement('div');
+        section.style.marginBottom = '10px';
+        section.innerHTML = `<strong>${escapeHtml(dep)}</strong>`;
+        DEPO_MAP[dep].forEach(b=>{
+            const key = `${dep}||${b.code}`;
+            const line = document.createElement('div');
+            line.style.marginTop = '6px';
+            line.innerHTML = `${escapeHtml(b.code)} - ${escapeHtml(b.name)} Kapasite: <input class="kapasite-input" type="number" min="0" value="${CAPACITY_MAP[key] ?? 0}" data-key="${key}">`;
+            section.appendChild(line);
+        });
+        kapasiteContainer.appendChild(section);
+    });
+    // event delegation for capacity inputs
+    kapasiteContainer.querySelectorAll('input[data-key]').forEach(inp=>{
+        inp.addEventListener('change', e=>{
+            const k = e.target.getAttribute('data-key');
+            CAPACITY_MAP[k] = Number(e.target.value) || 0;
+        });
+    });
+}
+
+function resetForm(){
+    document.getElementById('adi').value = '';
+    document.getElementById('sinif').value = '';
+    document.getElementById('stok').value = '';
+    document.getElementById('fiyat').value = '';
+    document.getElementById('aciklama').value = '';
+    const resimInput = document.getElementById('resimInput');
+    if(resimInput) resimInput.value = '';
+    const resimPreview = document.getElementById('resimPreview');
+    if(resimPreview){ resimPreview.src = ''; resimPreview.style.display = 'none'; }
+    setTodayIfEmpty();
+    editId = null;
+    const saveBtn = document.getElementById('saveBtn');
+    if(saveBtn) saveBtn.textContent = 'Ekle (Stok)';
+}
+
+function refreshAll(){
+    renderCapacitySettings();
+    updateMainTable();
+    renderReport();
+    renderResimler();
+    fillKonumDepoSelect();
+    renderSubeTable();
+    updateStats();
+    generateAdvancedReports();
+    renderSiniflar(); // Sınıfları güncelle
+    updateIstemDataLists(); // İstek formu listelerini güncelle
+    showNotification('Sistem verileri yenilendi!', 'success');
+}
+
+function clearAllData(){
+    if(!confirm('Tüm verileri (localStorage) silmek istediğinize emin misiniz? Bu işlem geri alınamaz!')) return;
+    localStorage.removeItem('ck_products_v5');
+    localStorage.removeItem('ck_subeler_v1');
+    localStorage.removeItem('ck_users_v1');
+    localStorage.removeItem('ck_transfers_v1');
+    localStorage.removeItem('ck_istemler_v1');
+    PRODUCTS = [];
+    SUBELER = [];
+    USERS = [
+        {
+            id: 1,
+            username: "admin",
+            password: "admin123",
+            fullname: "Sistem Yöneticisi",
+            role: "admin",
+            lastLogin: new Date().toISOString(),
+            isActive: true
+        }
+    ];
+    TRANSFER_HISTORY = [];
+    ISTEMLER = [];
+    persist();
+    persistSubeler();
+    persistUsers();
+    persistTransfers();
+    persistIstemler();
+    refreshAll();
+    renderSubeTable();
+    renderUsersTable();
+    renderSiniflar(); // Sınıfları güncelle
+    renderResimler(); // Resimleri güncelle
+    showNotification('Tüm veriler temizlendi!', 'success');
+}
+
+function show(id){
+    document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));
+    const target = document.getElementById(id);
+    if(target) target.classList.remove('hidden');
+
+    // bazı sayfalarda yenile
+    if(id === 'ana') updateMainTable();
+    if(id === 'rapor') renderReport();
+    if(id === 'gelismisrapor') generateAdvancedReports();
+    if(id === 'konumlar') { renderCapacitySettings(); fillKonumDepoSelect(); }
+    if(id === 'depotransfer') { 
+        loadTransferableProducts(); 
+        loadTransferHistory(CURRENT_TRANSFER_FILTER);
+    }
+    if(id === 'subeler'){ renderSubeTable(); }
+    if(id === 'kullanicilar') renderUsersTable();
+    if(id === 'resimler') renderResimler();
+    if(id === 'siniflar') renderSiniflar();
+    if(id === 'istem') { 
+        updateIstemDataLists(); 
+        renderIstemListesi(); 
+    }
+}
+
+function renderSubeTable(){
+    const subeTable = document.querySelector('#subeTable tbody');
+    if(!subeTable) return;
+    
+    const q = document.getElementById('subeSearch')?.value || '';
+    subeTable.innerHTML = '';
+    const list = SUBELER.filter(s => !q || turkishContains(s.adi, q));
+    list.forEach((s, idx) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td>${idx+1}</td>
+            <td>${escapeHtml(s.adi)}</td>
+            <td>${escapeHtml(s.adres || '')}</td>
+            <td>${escapeHtml(s.tarih || '')}</td>
+            <td>${s.miktar}</td>
+            <td>${s.tutar}</td>
+            <td>${escapeHtml(s.malzeme || '')}</td>
+            <td>${escapeHtml(s.not || '')}</td>
+            <td>
+                <button class="btn-accent" data-id="${s.id}">Düzenle</button>
+                <button class="btn-danger" data-id="${s.id}">Sil</button>
+            </td>`;
+        subeTable.appendChild(tr);
+    });
+}
+
+// Sayfa yüklendiğinde
+document.addEventListener('DOMContentLoaded', function() {
+    // Sadece giriş ekranını göster
+    document.getElementById('loginScreen').style.display = 'flex';
+});
+
+function updateStats(){
+    const totalProducts = PRODUCTS.length;
+    const totalStock = PRODUCTS.reduce((sum, p) => sum + (Number(p.stok) || 0), 0);
+    const totalValue = PRODUCTS.reduce((sum, p) => sum + ((parseFloat(p.fiyat) || 0) * (Number(p.stok) || 0)), 0);
+    const lowStock = PRODUCTS.filter(p => (Number(p.stok) || 0) < 10).length;
+    
+    document.getElementById('totalProducts').textContent = totalProducts;
+    document.getElementById('totalStock').textContent = totalStock;
+    document.getElementById('totalValue').textContent = totalValue.toFixed(2).replace('.', ',') + ' TL';
+    document.getElementById('lowStock').textContent = lowStock;
+}
+
+function generateAdvancedReports(){
+    updateStats();
+}
+
+function exportComprehensiveReport(){
+    try {
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF();
+        
+        // Türkçe karakter desteği için font ayarı
+        doc.setFont('helvetica');
+        
+        // Başlık
+        doc.setFontSize(18);
+        doc.text('CK Kontrol Sistemi - Detaylı Rapor', 20, 20);
+        
+        // Tarih
+        const today = new Date();
+        const dateStr = today.toLocaleDateString('tr-TR');
+        doc.setFontSize(10);
+        doc.text(`Rapor Tarihi: ${dateStr}`, 20, 30);
+        
+        // İstatistikler
+        const totalProducts = PRODUCTS.length;
+        const totalStock = PRODUCTS.reduce((sum, p) => sum + (Number(p.stok) || 0), 0);
+        const totalValue = PRODUCTS.reduce((sum, p) => sum + ((parseFloat(p.fiyat) || 0) * (Number(p.stok) || 0)), 0);
+        const lowStock = PRODUCTS.filter(p => (Number(p.stok) || 0) < 10).length;
+        
+        doc.setFontSize(12);
+        doc.text(`Toplam Ürün: ${totalProducts}`, 20, 45);
+        doc.text(`Toplam Stok: ${totalStock}`, 20, 55);
+        doc.text(`Toplam Değer: ${totalValue.toFixed(2).replace('.', ',')} TL`, 20, 65);
+        doc.text(`Düşük Stoklu Ürünler: ${lowStock}`, 20, 75);
+        
+        // Ürün listesi
+        const headers = [['#', 'Ürün Adı', 'Sınıf', 'Depo', 'Stok', 'Fiyat', 'Durum']];
+        const data = PRODUCTS.map((p, i) => [
+            i + 1,
+            p.adi || '',
+            p.sinif || '',
+            p.depo || '',
+            p.stok || '0',
+            p.fiyat || '0',
+            p.type || ''
+        ]);
+        
+        doc.autoTable({
+            head: headers,
+            body: data,
+            startY: 85,
+            styles: { 
+                fontSize: 8,
+                font: 'helvetica'
+            },
+            headStyles: { 
+                fillColor: [52, 73, 94],
+                font: 'helvetica'
+            },
+            bodyStyles: {
+                font: 'helvetica'
+            }
+        });
+        
+        doc.save(`CK_Detaylı_Rapor_${dateStr.replace(/\./g, '_')}.pdf`);
+        showNotification('PDF rapor başarıyla indirildi!', 'success');
+        
+    } catch (error) {
+        console.error('Detaylı PDF oluşturma hatası:', error);
+        showNotification('Detaylı PDF oluşturulurken hata oluştu!', 'error');
+    }
+}
+
+// ==================== YENİ ÖZELLİK: TRANSFER TİPİ DEĞİŞTİRME ====================
+function toggleTransferType() {
+    const transferType = document.getElementById('transferType').value;
+    const targetDepoSection = document.getElementById('targetDepoSection');
+    const externalTransferSection = document.getElementById('externalTransferSection');
+    
+    if (transferType === 'external') {
+        // Dış transfer seçildi
+        targetDepoSection.classList.add('hidden');
+        externalTransferSection.classList.remove('hidden');
+        externalTransferSection.classList.add('transfer-dis');
+    } else {
+        // İç transfer seçildi
+        targetDepoSection.classList.remove('hidden');
+        externalTransferSection.classList.add('hidden');
+        externalTransferSection.classList.remove('transfer-dis');
+    }
+}
+
+// ==================== GÜNCELENMİŞ TRANSFER FONKSİYONLARI ====================
+function executeTransfer() {
+    if(!CURRENT_USER) {
+        showNotification('Önce giriş yapmalısınız!', 'error');
+        return;
+    }
+    
+    const transferType = document.getElementById('transferType').value;
+    const productId = document.getElementById('transferProductSelect').value;
+    const quantity = parseInt(document.getElementById('transferQuantity').value);
+    const description = document.getElementById('transferDescription').value;
+    
+    let targetInfo = '';
+    
+    if (transferType === 'internal') {
+        // İç transfer
+        targetInfo = document.getElementById('transferTargetDepo').value;
+        if(!targetInfo) {
+            showNotification('Lütfen hedef depo seçin!', 'warning');
+            return;
+        }
+    } else {
+        // Dış transfer
+        targetInfo = document.getElementById('externalTarget').value;
+        if(!targetInfo) {
+            showNotification('Lütfen hedef yer/açıklama girin!', 'warning');
+            return;
+        }
+    }
+    
+    if(!productId || !quantity) {
+        showNotification('Lütfen ürün ve miktar bilgilerini girin!', 'warning');
+        return;
+    }
+    
+    const product = PRODUCTS.find(p => p.id == productId);
+    if(!product) {
+        showNotification('Ürün bulunamadı!', 'error');
+        return;
+    }
+    
+    if(quantity > (Number(product.stok) || 0)) {
+        showNotification('Transfer miktarı mevcut stoktan fazla olamaz!', 'error');
+        return;
+    }
+    
+    // Stok azalt
+    product.stok = (Number(product.stok) || 0) - quantity;
+    
+    if (transferType === 'internal') {
+        // İç transfer: Yeni ürün oluştur (hedef depoda)
+        const newProduct = {
+            ...product,
+            id: Date.now() + Math.floor(Math.random() * 9999),
+            depo: targetInfo,
+            stok: quantity,
+            type: 'transfer',
+            tarih: new Date().toISOString().split('T')[0],
+            aciklama: description ? `İç transfer: ${description}` : 'Depo transferi'
+        };
+        PRODUCTS.push(newProduct);
+    }
+    // Dış transfer için yeni ürün oluşturmaya gerek yok
+    
+    // Transfer kaydı oluştur
+    const transferRecord = {
+        id: Date.now(),
+        productId: product.id,
+        productName: product.adi,
+        quantity: quantity,
+        transferType: transferType,
+        fromDepo: product.depo,
+        toTarget: targetInfo,
+        description: description,
+        userId: CURRENT_USER.id,
+        userName: CURRENT_USER.fullname,
+        date: new Date().toISOString()
+    };
+    
+    TRANSFER_HISTORY.unshift(transferRecord);
+    if(TRANSFER_HISTORY.length > 100) TRANSFER_HISTORY = TRANSFER_HISTORY.slice(0, 100);
+    
+    persist();
+    persistTransfers();
+    loadTransferableProducts();
+    updateMainTable();
+    renderSiniflar(); // Sınıfları güncelle
+    renderResimler(); // Resimleri güncelle
+    
+    showNotification(`${transferType === 'internal' ? 'İç transfer' : 'Dış transfer'} başarıyla tamamlandı!`, 'success');
+    
+    // Formu temizle
+    document.getElementById('transferQuantity').value = '';
+    document.getElementById('transferDescription').value = '';
+    if (transferType === 'external') {
+        document.getElementById('externalTarget').value = '';
+    }
+}
+
+function loadTransferHistory(filter = 'all') {
+    const tbody = document.querySelector('#transferHistoryTable tbody');
+    if(!tbody) return;
+    
+    tbody.innerHTML = '';
+    
+    let filteredTransfers = TRANSFER_HISTORY;
+    
+    if (filter === 'internal') {
+        filteredTransfers = TRANSFER_HISTORY.filter(t => t.transferType === 'internal');
+    } else if (filter === 'external') {
+        filteredTransfers = TRANSFER_HISTORY.filter(t => t.transferType === 'external');
+    }
+    
+    filteredTransfers.slice(0, 20).forEach(transfer => {
+        const tr = document.createElement('tr');
+        const transferTypeText = transfer.transferType === 'internal' ? 'İç' : 'Dış';
+        const targetDisplay = transfer.transferType === 'internal' ? 
+            escapeHtml(transfer.toTarget) : 
+            `<strong style="color: #e74c3c">${escapeHtml(transfer.toTarget)}</strong>`;
+        
+        // Dış transfer satırlarını vurgula
+        if (transfer.transferType === 'external') {
+            tr.classList.add('external-highlight');
+        }
+        
+        tr.innerHTML = `
+            <td>${new Date(transfer.date).toLocaleDateString('tr-TR')}</td>
+            <td>${escapeHtml(transfer.productName)}</td>
+            <td>${transfer.quantity}</td>
+            <td>${transferTypeText}</td>
+            <td>${escapeHtml(transfer.fromDepo)}</td>
+            <td>${targetDisplay}</td>
+            <td>${escapeHtml(transfer.description || '-')}</td>
+            <td>${escapeHtml(transfer.userName)}</td>
+        `;
+        tbody.appendChild(tr);
+    });
+}
+
+function showAllTransfers() {
+    CURRENT_TRANSFER_FILTER = 'all';
+    loadTransferHistory('all');
+}
+
+function showInternalTransfers() {
+    CURRENT_TRANSFER_FILTER = 'internal';
+    loadTransferHistory('internal');
+}
+
+function showExternalTransfers() {
+    CURRENT_TRANSFER_FILTER = 'external';
+    loadTransferHistory('external');
+}
+
+// ==================== TEMEL FONKSİYONLAR ====================
+function persistUsers() {
+    localStorage.setItem('ck_users_v1', JSON.stringify(USERS));
+}
+
+function persistTransfers() {
+    localStorage.setItem('ck_transfers_v1', JSON.stringify(TRANSFER_HISTORY));
+}
+
+function persist() {
+    localStorage.setItem('ck_products_v5', JSON.stringify(PRODUCTS));
+}
+
+function persistSubeler() {
+    localStorage.setItem('ck_subeler_v1', JSON.stringify(SUBELER));
+}
+
+function loadTransferableProducts() {
+    const select = document.getElementById('transferProductSelect');
+    if(!select) return;
+    
+    select.innerHTML = '<option value="">-- Ürün seç--</option>';
+    
+    PRODUCTS.forEach(p => {
+        if((Number(p.stok) || 0) > 0) {
+            const option = document.createElement('option');
+            option.value = p.id;
+            option.textContent = `${p.adi} (Stok: ${p.stok} - ${p.depo})`;
+            select.appendChild(option);
+        }
+    });
+    
+    // Hedef depo seçeneklerini doldur
+    const targetSelect = document.getElementById('transferTargetDepo');
+    if(targetSelect) {
+        targetSelect.innerHTML = '<option value="">-- Depo seç--</option>';
+        Object.keys(DEPO_MAP).forEach(depo => {
+            const option = document.createElement('option');
+            option.value = depo;
+            option.textContent = depo;
+            targetSelect.appendChild(option);
+        });
+    }
+    
+    // Transfer geçmişini yükle
+    loadTransferHistory(CURRENT_TRANSFER_FILTER);
+}
+
+// ==================== YENİ ÖZELLİK: ÜRÜN SINIFLARI YÖNETİMİ ====================
+function renderSiniflar() {
+    const container = document.getElementById('sinifContainer');
+    if (!container) return;
+    
+    const aramaMetni = document.getElementById('sinifArama')?.value || '';
+    
+    // Tüm sınıfları topla
+    const tumSiniflar = {};
+    PRODUCTS.forEach(urun => {
+        const sinifAdi = urun.sinif || 'Sınıfsız';
+        if (!tumSiniflar[sinifAdi]) {
+            tumSiniflar[sinifAdi] = {
+                urunler: [],
+                toplamStok: 0,
+                toplamDeger: 0
+            };
+        }
+        tumSiniflar[sinifAdi].urunler.push(urun);
+        tumSiniflar[sinifAdi].toplamStok += Number(urun.stok) || 0;
+        tumSiniflar[sinifAdi].toplamDeger += (parseFloat(urun.fiyat) || 0) * (Number(urun.stok) || 0);
+    });
+    
+    container.innerHTML = '';
+    
+    Object.keys(tumSiniflar).sort().forEach(sinifAdi => {
+        const sinif = tumSiniflar[sinifAdi];
+        
+        // Arama filtresi uygula (Türkçe karakter desteği ile)
+        if (aramaMetni && 
+            !turkishContains(sinifAdi, aramaMetni) && 
+            !sinif.urunler.some(u => turkishContains(u.adi, aramaMetni))) {
+            return;
+        }
+        
+        const sinifCard = document.createElement('div');
+        sinifCard.className = 'sinif-card';
+        
+        const urunListesi = sinif.urunler
+            .sort((a, b) => a.adi.localeCompare(b.adi, 'tr'))
+            .slice(0, 10) // İlk 10 ürünü göster
+            .map(urun => `
+                <div class="sinif-product-item">
+                    <span>${escapeHtml(urun.adi)}</span>
+                    <span><strong>${urun.stok}</strong> adet</span>
+                </div>
+            `).join('');
+        
+        const ekUrunSayisi = Math.max(0, sinif.urunler.length - 10);
+        const ekUrunGosterimi = ekUrunSayisi > 0 ? 
+            `<div class="muted small" style="text-align:center;margin-top:8px">+${ekUrunSayisi} daha ürün...</div>` : '';
+        
+        sinifCard.innerHTML = `
+            <div class="sinif-header">
+                <h4 style="margin:0">${escapeHtml(sinifAdi)}</h4>
+                <span class="small muted">${sinif.urunler.length} ürün</span>
+            </div>
+            <div class="small muted">
+                Toplam Stok: <strong>${sinif.toplamStok}</strong> | 
+                Toplam Değer: <strong>${sinif.toplamDeger.toFixed(2).replace('.', ',')} TL</strong>
+            </div>
+            <div class="sinif-products">
+                ${urunListesi}
+                ${ekUrunGosterimi}
+            </div>
+            <div style="margin-top:8px;display:flex;gap:4px;flex-wrap:wrap">
+                <button class="btn-accent small" onclick="sinifDetayGoster('${escapeHtml(sinifAdi)}')">Tümünü Gör</button>
+                <button class="btn-warning small" onclick="sinifUrunEkle('${escapeHtml(sinifAdi)}')">Ürün Ekle</button>
+                ${sinifAdi !== 'Sınıfsız' ? `<button class="btn-danger small" onclick="sinifSil('${escapeHtml(sinifAdi)}')">Sil</button>` : ''}
+            </div>
+        `;
+        
+        container.appendChild(sinifCard);
+    });
+    
+    // Sınıf listesini güncelle (otomatik tamamlama için)
+    updateSinifList();
+}
+
+function sinifDetayGoster(sinifAdi) {
+    const urunler = PRODUCTS.filter(u => u.sinif === sinifAdi);
+    
+    let detayHTML = `
+        <h3>${escapeHtml(sinifAdi)} Sınıfı - Tüm Ürünler (${urunler.length})</h3>
+        <div style="max-height:400px;overflow-y:auto;margin-top:12px">
+            <table style="width:100%">
+                <thead>
+                    <tr>
+                        <th>Ürün Adı</th>
+                        <th>Stok</th>
+                        <th>Fiyat</th>
+                        <th>Depo</th>
+                        <th>İşlem</th>
+                    </tr>
+                </thead>
+                <tbody>
+    `;
+    
+    urunler.forEach(urun => {
+        detayHTML += `
+            <tr>
+                <td>${escapeHtml(urun.adi)}</td>
+                <td>${urun.stok}</td>
+                <td>${escapeHtml(urun.fiyat)}</td>
+                <td>${escapeHtml(urun.depo)}</td>
+                <td>
+                    <button class="btn-accent small" onclick="editItem(${urun.id})">Düzenle</button>
+                </td>
+            </tr>
+        `;
+    });
+    
+    detayHTML += `
+                </tbody>
+            </table>
+        </div>
+        <div style="margin-top:12px;text-align:right">
+            <button class="btn-primary" onclick="hideModal()">Kapat</button>
+        </div>
+    `;
+    
+    showModal(detayHTML);
+}
+
+function sinifUrunEkle(sinifAdi) {
+    // Ekle/Çıkar sekmesine geçip sınıfı otomatik doldur
+    show('eklecikar');
+    document.getElementById('sinif').value = sinifAdi;
+    showNotification(`"${sinifAdi}" sınıfına ürün eklemek için form hazırlandı`, 'info');
+}
+
+function sinifSil(sinifAdi) {
+    if (!confirm(`"${sinifAdi}" sınıfını silmek istediğinize emin misiniz? Bu işlem sınıfı silecek ama ürünleri silmeyecek.`)) {
+        return;
+    }
+    
+    // Bu sınıftaki ürünleri "Sınıfsız" yap
+    PRODUCTS.forEach(urun => {
+        if (urun.sinif === sinifAdi) {
+            urun.sinif = 'Sınıfsız';
+        }
+    });
+    
+    persist();
+    renderSiniflar();
+    updateMainTable();
+    renderResimler(); // Resimleri güncelle
+    showNotification(`"${sinifAdi}" sınıfı başarıyla silindi!`, 'success');
+}
+
+function showYeniSinifModal() {
+    document.getElementById('yeniSinifModal').style.display = 'flex';
+    document.getElementById('yeniSinifAdi').value = '';
+    document.getElementById('yeniSinifAciklama').value = '';
+}
+
+function hideYeniSinifModal() {
+    document.getElementById('yeniSinifModal').style.display = 'none';
+}
+
+function yeniSinifEkle() {
+    const sinifAdi = document.getElementById('yeniSinifAdi').value.trim();
+    const aciklama = document.getElementById('yeniSinifAciklama').value.trim();
+    
+    if (!sinifAdi) {
+        showNotification('Lütfen sınıf adı girin!', 'warning');
+        return;
+    }
+    
+    // Sınıf zaten var mı kontrol et
+    const mevcutSiniflar = [...new Set(PRODUCTS.map(p => p.sinif).filter(Boolean))];
+    if (mevcutSiniflar.includes(sinifAdi)) {
+        showNotification('Bu sınıf zaten mevcut!', 'warning');
+        return;
+    }
+    
+    // Yeni sınıf oluşturmak için bir ürün ekle (isteğe bağlı)
+    // Veya sadece sınıfı kaydet, ürün eklerken kullanılsın
+    
+    hideYeniSinifModal();
+    renderSiniflar();
+    updateSinifList();
+    
+    showNotification(`"${sinifAdi}" sınıfı başarıyla oluşturuldu! Şimdi bu sınıfa ürün ekleyebilirsiniz.`, 'success');
+}
+
+function updateSinifList() {
+    const sinifList = document.getElementById('sinifList');
+    if (!sinifList) return;
+    
+    const tumSiniflar = [...new Set(PRODUCTS.map(p => p.sinif).filter(Boolean))];
+    sinifList.innerHTML = '';
+    
+    tumSiniflar.sort().forEach(sinif => {
+        const option = document.createElement('option');
+        option.value = sinif;
+        sinifList.appendChild(option);
+    });
+}
+
+function showModal(htmlContent) {
+    // Basit bir modal gösterimi
+    const modal = document.createElement('div');
+    modal.className = 'modal-overlay';
+    modal.id = 'tempModal';
+    
+    modal.innerHTML = `
+        <div class="modal-content">
+            ${htmlContent}
+        </div>
+    `;
+    
+    modal.onclick = function(e) {
+        if (e.target === modal) {
+            hideModal();
+        }
+    };
+    
+    document.body.appendChild(modal);
+}
+
+function hideModal() {
+    const modal = document.getElementById('tempModal');
+    if (modal) {
+        modal.remove();
+    }
+}
+
+// ==================== YENİ ÖZELLİK: RESİM EKLEME MODALI ====================
+
+function showResimEkleModal() {
+    if(!CURRENT_USER) {
+        showNotification('Önce giriş yapmalısınız!', 'error');
+        return;
+    }
+    
+    document.getElementById('resimEkleModal').style.display = 'flex';
+    
+    // Depo select'ini doldur
+    const depoSelect = document.getElementById('resimDepoSelect');
+    depoSelect.innerHTML = '<option value="">-- Depo seç--</option>';
+    Object.keys(DEPO_MAP).forEach(dep => {
+        const option = document.createElement('option');
+        option.value = dep;
+        option.textContent = dep;
+        depoSelect.appendChild(option);
+    });
+    
+    // Sınıf listesini doldur
+    updateResimSinifList();
+    
+    // Event listener'ları ekle
+    depoSelect.addEventListener('change', function() {
+        fillResimBolumSelect(this.value);
+    });
+    
+    // Resim önizleme
+    const resimDosya = document.getElementById('resimDosya');
+    const resimOnizleme = document.getElementById('resimOnizleme');
+    resimDosya.addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if(!file) {
+            resimOnizleme.style.display = 'none';
+            return;
+        }
+        const reader = new FileReader();
+        reader.onload = function(ev) {
+            resimOnizleme.src = ev.target.result;
+            resimOnizleme.style.display = 'block';
+        };
+        reader.readAsDataURL(file);
+    });
+    
+    // Formu temizle
+    document.getElementById('resimUrunAdi').value = '';
+    document.getElementById('resimStok').value = '0';
+    document.getElementById('resimFiyat').value = '';
+    document.getElementById('resimSinif').value = '';
+    document.getElementById('resimAciklama').value = '';
+    document.getElementById('resimBolumSelect').innerHTML = '<option value="">-- Bölüm seç--</option>';
+    resimOnizleme.style.display = 'none';
+    resimOnizleme.src = '';
+}
+
+function hideResimEkleModal() {
+    document.getElementById('resimEkleModal').style.display = 'none';
+}
+
+function fillResimBolumSelect(depo) {
+    const bolumSelect = document.getElementById('resimBolumSelect');
+    bolumSelect.innerHTML = '<option value="">-- Bölüm seç--</option>';
+    if(!depo) return;
+    
+    const bolumler = DEPO_MAP[depo] || [];
+    bolumler.forEach(b => {
+        const option = document.createElement('option');
+        option.value = `${b.code}||${b.name}`;
+        option.textContent = `${b.code} - ${b.name}`;
+        bolumSelect.appendChild(option);
+    });
+}
+
+function updateResimSinifList() {
+    const sinifList = document.getElementById('resimSinifList');
+    const tumSiniflar = [...new Set(PRODUCTS.map(p => p.sinif).filter(Boolean))];
+    sinifList.innerHTML = '';
+    
+    tumSiniflar.sort().forEach(sinif => {
+        const option = document.createElement('option');
+        option.value = sinif;
+        sinifList.appendChild(option);
+    });
+}
+
+async function resimEkle() {
+    const urunAdi = document.getElementById('resimUrunAdi').value.trim();
+    const stok = Number(document.getElementById('resimStok').value) || 0;
+    const fiyat = document.getElementById('resimFiyat').value.trim();
+    const sinif = document.getElementById('resimSinif').value.trim();
+    const depo = document.getElementById('resimDepoSelect').value;
+    const bolum = document.getElementById('resimBolumSelect').value;
+    const aciklama = document.getElementById('resimAciklama').value.trim();
+    const resimDosya = document.getElementById('resimDosya').files[0];
+    
+    // Validasyon
+    if(!urunAdi || !depo || !bolum) {
+        showNotification('Lütfen zorunlu alanları doldurun (Ürün adı, depo, bölüm)', 'warning');
+        return;
+    }
+    
+    if(stok < 0) {
+        showNotification('Stok değeri negatif olamaz!', 'error');
+        return;
+    }
+    
+    // Bölüm kodunu ve adını ayır
+    const bolParts = bolum.split('||');
+    const bolCode = bolParts[0] || '';
+    const bolName = bolParts[1] || '';
+    
+    // Kapasite kontrolü
+    const capacityKey = `${depo}||${bolCode}`;
+    const capacity = CAPACITY_MAP[capacityKey] ?? Infinity;
+    let currentStockInSection = PRODUCTS
+        .filter(p => p.depo === depo && p.bolCode === bolCode)
+        .reduce((sum, p) => sum + (Number(p.stok) || 0), 0);
+    
+    if(currentStockInSection + stok > capacity) {
+        showNotification(`Bu bölümün kapasitesi aşılıyor!\nDepo/Bölüm: ${depo} / ${bolCode}-${bolName}\nMevcut stok: ${currentStockInSection}\nKapasite: ${capacity}\nEklemek istediğiniz: ${stok}`, 'error');
+        return;
+    }
+    
+    // Resim işleme
+    let resim = '';
+    if (resimDosya) {
+        try {
+            resim = await compressImage(resimDosya);
+        } catch (error) {
+            console.error('Resim sıkıştırma hatası:', error);
+            showNotification('Resim yüklenirken hata oluştu!', 'error');
+            return;
+        }
+    }
+    
+    // Yeni ürün oluştur
+    const id = Date.now() + Math.floor(Math.random() * 9999);
+    const tarih = new Date().toISOString().split('T')[0];
+    
+    const yeniUrun = {
+        id,
+        adi: urunAdi,
+        sinif: sinif || '',
+        depo,
+        bolCode,
+        bolName,
+        stok,
+        fiyat: fiyat || '0',
+        type: 'stok',
+        tarih,
+        resim,
+        aciklama: aciklama || ''
+    };
+    
+    PRODUCTS.push(yeniUrun);
+    persist();
+    
+    // UI'yi güncelle
+    updateMainTable();
+    renderReport();
+    updateStats();
+    renderSiniflar();
+    renderResimler();
+    
+    // Modal'ı kapat ve formu temizle
+    hideResimEkleModal();
+    showNotification('Ürün başarıyla eklendi!', 'success');
+}
+
+// ==================== GÜNCELENMİŞ RESİMLER BÖLÜMÜ ====================
+
+function renderResimler() {
+    const container = document.getElementById('resimlerContainer');
+    if (!container) return;
+    
+    container.innerHTML = '';
+    
+    if (PRODUCTS.length === 0) {
+        container.innerHTML = '<div class="muted">Henüz ürün kaydı bulunmuyor</div>';
+        return;
+    }
+    
+    // Arama filtresi uygula
+    const aramaMetni = document.getElementById('resimArama')?.value.toLowerCase() || '';
+    let filtreliUrunler = PRODUCTS;
+    
+    if (aramaMetni) {
+        filtreliUrunler = PRODUCTS.filter(p => 
+            turkishContains(p.adi, aramaMetni) ||
+            (p.sinif && turkishContains(p.sinif, aramaMetni)) ||
+            (p.aciklama && turkishContains(p.aciklama, aramaMetni))
+        );
+    }
+    
+    if (filtreliUrunler.length === 0) {
+        container.innerHTML = '<div class="muted">Arama kriterlerine uygun ürün bulunamadı</div>';
+        return;
+    }
+    
+    filtreliUrunler.forEach(urun => {
+        const card = document.createElement('div');
+        card.className = 'resim-card';
+        
+        // Stok durumuna göre renk
+        const stok = Number(urun.stok) || 0;
+        let stokClass = '';
+        if (stok < 5) {
+            stokClass = 'stok-kritik';
+        } else if (stok < 10) {
+            stokClass = 'stok-dusuk';
+        }
+        
+        card.innerHTML = `
+            <div style="border-bottom:1px solid #eee;padding-bottom:8px;margin-bottom:8px">
+                <strong>${escapeHtml(urun.adi)}</strong>
+                <div class="small muted">${escapeHtml(urun.sinif || '')}</div>
+            </div>
+            
+            ${urun.resim ? 
+                `<img src="${urun.resim}" alt="${escapeHtml(urun.adi)}" style="cursor:pointer" onclick="buyutResim('${urun.resim}')">` : 
+                `<div class="muted" style="height:110px;display:flex;align-items:center;justify-content:center;background:#f5f5f5;border-radius:4px">
+                    Resim yok
+                </div>`
+            }
+            
+            <div class="small" style="margin-top:8px">
+                <div><strong>Stok:</strong> <span class="${stokClass}">${urun.stok}</span></div>
+                <div><strong>Fiyat:</strong> ${escapeHtml(urun.fiyat)}</div>
+                <div><strong>Depo:</strong> ${escapeHtml(urun.depo)}</div>
+                <div><strong>Bölüm:</strong> ${escapeHtml(urun.bolCode)}</div>
+            </div>
+            
+            ${urun.aciklama ? `
+                <div class="small muted" style="margin-top:6px;max-height:40px;overflow:hidden">
+                    <strong>Açıklama:</strong> ${escapeHtml(urun.aciklama)}
+                </div>
+            ` : ''}
+            
+            <div style="margin-top:8px;display:flex;gap:4px;flex-wrap:wrap">
+                <button class="btn-accent small" onclick="editItem(${urun.id})">Düzenle</button>
+                <button class="btn-warning small" onclick="stokGuncelle(${urun.id})">Stok Ekle/Çıkar</button>
+                <button class="btn-danger small" onclick="deleteItem(${urun.id})">Sil</button>
+            </div>
+        `;
+        
+        container.appendChild(card);
+    });
+}
+
+function filterResimler() {
+    renderResimler();
+}
+
+function clearResimFilter() {
+    document.getElementById('resimArama').value = '';
+    renderResimler();
+}
+
+function buyutResim(resimUrl) {
+    const modal = document.createElement('div');
+    modal.className = 'modal-overlay';
+    
+    modal.innerHTML = `
+        <div style="max-width:90%;max-height:90%">
+            <img src="${resimUrl}" style="max-width:100%;max-height:100%;border-radius:8px">
+        </div>
+    `;
+    
+    modal.onclick = function() {
+        document.body.removeChild(modal);
+    };
+    
+    document.body.appendChild(modal);
+}
+
+function stokGuncelle(urunId) {
+    const urun = PRODUCTS.find(p => p.id === urunId);
+    if (!urun) return;
+    
+    const miktar = prompt(`"${urun.adi}" ürünü için stok işlemi:\nPozitif değer: Stok ekle\nNegatif değer: Stok çıkar\nMevcut stok: ${urun.stok}`, '0');
+    
+    if (miktar === null) return;
+    
+    const miktarNum = Number(miktar);
+    if (isNaN(miktarNum)) {
+        showNotification('Geçersiz miktar!', 'error');
+        return;
+    }
+    
+    const yeniStok = (Number(urun.stok) || 0) + miktarNum;
+    
+    if (yeniStok < 0) {
+        showNotification('Stok negatif olamaz!', 'error');
+        return;
+    }
+    
+    // Kapasite kontrolü
+    const capacityKey = `${urun.depo}||${urun.bolCode}`;
+    const capacity = CAPACITY_MAP[capacityKey] ?? Infinity;
+    let currentStockInSection = PRODUCTS
+        .filter(p => p.depo === urun.depo && p.bolCode === urun.bolCode && p.id !== urun.id)
+        .reduce((sum, p) => sum + (Number(p.stok) || 0), 0);
+    
+    if (currentStockInSection + yeniStok > capacity) {
+        showNotification(`Bu bölümün kapasitesi aşılıyor!\nDepo/Bölüm: ${urun.depo} / ${urun.bolCode}\nMevcut stok (diğer ürünler): ${currentStockInSection}\nKapasite: ${capacity}\nYeni toplam: ${currentStockInSection + yeniStok}`, 'error');
+        return;
+    }
+    
+    urun.stok = yeniStok;
+    persist();
+    
+    // UI'yi güncelle
+    updateMainTable();
+    renderReport();
+    updateStats();
+    renderSiniflar();
+    renderResimler();
+    
+    showNotification(`Stok güncellendi! Yeni stok: ${yeniStok}`, 'success');
+}
+
+// ==================== İSTEK FORMU FONKSİYONLARI ====================
+
+// İstek formu için datalist'leri doldur
+function updateIstemDataLists() {
+    const urunListesi = document.getElementById('urunListesi');
+    const sinifListesi = document.getElementById('sinifListesi');
+    
+    if (urunListesi) {
+        const tumUrunler = [...new Set(PRODUCTS.map(p => p.adi).filter(Boolean))];
+        urunListesi.innerHTML = '';
+        tumUrunler.sort().forEach(urun => {
+            const option = document.createElement('option');
+            option.value = urun;
+            urunListesi.appendChild(option);
+        });
+    }
+    
+    if (sinifListesi) {
+        const tumSiniflar = [...new Set(PRODUCTS.map(p => p.sinif).filter(Boolean))];
+        sinifListesi.innerHTML = '';
+        tumSiniflar.sort().forEach(sinif => {
+            const option = document.createElement('option');
+            option.value = sinif;
+            sinifListesi.appendChild(option);
+        });
+    }
+}
+
+// İstek kaydetme
+function kaydetIstem() {
+    if(!CURRENT_USER) {
+        showNotification('Önce giriş yapmalısınız!', 'error');
+        return;
+    }
+    
+    const urunAdi = document.getElementById('istemUrunAdi').value.trim();
+    const sinif = document.getElementById('istemSinif').value.trim();
+    const miktar = parseInt(document.getElementById('istemMiktar').value);
+    const isteyen = document.getElementById('istemYapan').value.trim();
+    const iletisim = document.getElementById('istemIletisim').value.trim();
+    const adres = document.getElementById('istemAdres').value.trim();
+    const aciklama = document.getElementById('istemAciklama').value.trim();
+    const oncelik = document.getElementById('istemOncelik').value;
+    
+    let tarih = document.getElementById('istemTarih').value;
+    if (!tarih) {
+        const bugun = new Date();
+        tarih = bugun.toISOString().split('T')[0];
+    }
+    
+    if (!urunAdi || !miktar || !isteyen || !adres) {
+        showNotification('Lütfen zorunlu alanları doldurun (Ürün adı, miktar, isteyen, adres)', 'warning');
+        return;
+    }
+    
+    if (miktar <= 0) {
+        showNotification('Miktar 0\'dan büyük olmalıdır!', 'error');
+        return;
+    }
+    
+    const yeniIstem = {
+        id: Date.now(),
+        urunAdi,
+        sinif,
+        miktar,
+        isteyen,
+        iletisim,
+        adres,
+        aciklama,
+        oncelik,
+        tarih,
+        durum: 'bekliyor',
+        olusturan: CURRENT_USER.fullname,
+        olusturmaTarihi: new Date().toISOString(),
+        guncellemeTarihi: new Date().toISOString()
+    };
+    
+    ISTEMLER.unshift(yeniIstem);
+    persistIstemler();
+    
+    showNotification('İstek başarıyla kaydedildi!', 'success');
+    temizleIstemFormu();
+    renderIstemListesi();
+}
+
+// İstek listesini render et
+function renderIstemListesi() {
+    const tbody = document.querySelector('#istemListesiTable tbody');
+    if (!tbody) return;
+    
+    tbody.innerHTML = '';
+    
+    const aramaMetni = document.getElementById('istemArama')?.value.toLowerCase() || '';
+    const durumFiltre = document.getElementById('istemDurumFilter')?.value || 'tumu';
+    
+    let filtreliIstemler = ISTEMLER;
+    
+    // Arama filtresi
+    if (aramaMetni) {
+        filtreliIstemler = filtreliIstemler.filter(istem => 
+            turkishContains(istem.urunAdi, aramaMetni) ||
+            turkishContains(istem.sinif, aramaMetni) ||
+            turkishContains(istem.isteyen, aramaMetni) ||
+            (istem.aciklama && turkishContains(istem.aciklama, aramaMetni))
+        );
+    }
+    
+    // Durum filtresi
+    if (durumFiltre !== 'tumu') {
+        filtreliIstemler = filtreliIstemler.filter(istem => istem.durum === durumFiltre);
+    }
+    
+    if (filtreliIstemler.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="9" class="muted" style="text-align:center">Kayıtlı istek bulunmuyor</td></tr>';
+        return;
+    }
+    
+    filtreliIstemler.forEach((istem, index) => {
+        const tr = document.createElement('tr');
+        
+        // Önceliğe göre renk
+        let oncelikClass = '';
+        if (istem.oncelik === 'acil') {
+            oncelikClass = 'stok-dusuk';
+        } else if (istem.oncelik === 'kritik') {
+            oncelikClass = 'stok-kritik';
+        }
+        
+        // Duruma göre renk ve ikon
+        let durumText = '';
+        let durumClass = '';
+        switch(istem.durum) {
+            case 'bekliyor':
+                durumText = 'Bekliyor';
+                durumClass = '';
+                break;
+            case 'onaylandi':
+                durumText = 'Onaylandı';
+                durumClass = 'stok-dusuk';
+                break;
+            case 'reddedildi':
+                durumText = 'Reddedildi';
+                durumClass = 'stok-kritik';
+                break;
+            case 'tamamlandi':
+                durumText = 'Tamamlandı';
+                durumClass = 'transfer-dis';
+                break;
+        }
+        
+        tr.innerHTML = `
+            <td>${index + 1}</td>
+            <td><strong>${escapeHtml(istem.urunAdi)}</strong></td>
+            <td>${escapeHtml(istem.sinif || '-')}</td>
+            <td>${istem.miktar}</td>
+            <td>${escapeHtml(istem.isteyen)}</td>
+            <td>${istem.tarih}</td>
+            <td class="${oncelikClass}">${istem.oncelik}</td>
+            <td class="${durumClass}">${durumText}</td>
+            <td>
+                <button class="btn-accent small" onclick="istemDetayGoster(${istem.id})">Detay</button>
+                <button class="btn-warning small" onclick="istemDuzenle(${istem.id})">Düzenle</button>
+                <button class="btn-danger small" onclick="istemSil(${istem.id})">Sil</button>
+            </td>
+        `;
+        tbody.appendChild(tr);
+    });
+}
+
+// İstek detayını göster
+function istemDetayGoster(istemId) {
+    const istem = ISTEMLER.find(i => i.id === istemId);
+    if (!istem) return;
+    
+    let detayHTML = `
+        <h3>İstek Detayı</h3>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px">
+            <div><strong>Ürün Adı:</strong> ${escapeHtml(istem.urunAdi)}</div>
+            <div><strong>Sınıf:</strong> ${escapeHtml(istem.sinif || '-')}</div>
+            <div><strong>Miktar:</strong> ${istem.miktar}</div>
+            <div><strong>Öncelik:</strong> ${istem.oncelik}</div>
+            <div><strong>İsteyen:</strong> ${escapeHtml(istem.isteyen)}</div>
+            <div><strong>İletişim:</strong> ${escapeHtml(istem.iletisim || '-')}</div>
+            <div><strong>İstenen Tarih:</strong> ${istem.tarih}</div>
+            <div><strong>Durum:</strong> ${istem.durum}</div>
+        </div>
+        <div style="margin-top:12px">
+            <strong>Adres:</strong><br>
+            <div style="background:#f5f5f5;padding:8px;border-radius:4px;margin-top:4px">
+                ${escapeHtml(istem.adres)}
+            </div>
+        </div>
+    `;
+    
+    if (istem.aciklama) {
+        detayHTML += `
+            <div style="margin-top:12px">
+                <strong>Açıklama:</strong><br>
+                <div style="background:#f5f5f5;padding:8px;border-radius:4px;margin-top:4px">
+                    ${escapeHtml(istem.aciklama)}
+                </div>
+            </div>
+        `;
+    }
+    
+    detayHTML += `
+        <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn-primary" onclick="istemDurumDegistir(${istem.id}, 'onaylandi')">Onayla</button>
+            <button class="btn-accent" onclick="istemDurumDegistir(${istem.id}, 'tamamlandi')">Tamamlandı</button>
+            <button class="btn-warning" onclick="istemDurumDegistir(${istem.id}, 'bekliyor')">Beklemeye Al</button>
+            <button class="btn-danger" onclick="istemDurumDegistir(${istem.id}, 'reddedildi')">Reddet</button>
+        </div>
+        <div style="margin-top:12px;text-align:right">
+            <button onclick="hideModal()">Kapat</button>
+        </div>
+    `;
+    
+    showModal(detayHTML);
+}
+
+// İstek durumunu değiştir
+function istemDurumDegistir(istemId, yeniDurum) {
+    const istem = ISTEMLER.find(i => i.id === istemId);
+    if (!istem) return;
+    
+    istem.durum = yeniDurum;
+    istem.guncellemeTarihi = new Date().toISOString();
+    persistIstemler();
+    
+    hideModal();
+    renderIstemListesi();
+    showNotification(`İstek durumu "${yeniDurum}" olarak güncellendi!`, 'success');
+}
+
+// İstek düzenle
+function istemDuzenle(istemId) {
+    const istem = ISTEMLER.find(i => i.id === istemId);
+    if (!istem) return;
+    
+    // Formu doldur
+    document.getElementById('istemUrunAdi').value = istem.urunAdi;
+    document.getElementById('istemSinif').value = istem.sinif || '';
+    document.getElementById('istemMiktar').value = istem.miktar;
+    document.getElementById('istemYapan').value = istem.isteyen;
+    document.getElementById('istemIletisim').value = istem.iletisim || '';
+    document.getElementById('istemAdres').value = istem.adres;
+    document.getElementById('istemAciklama').value = istem.aciklama || '';
+    document.getElementById('istemOncelik').value = istem.oncelik;
+    document.getElementById('istemTarih').value = istem.tarih;
+    
+    // Mevcut isteği sil
+    ISTEMLER = ISTEMLER.filter(i => i.id !== istemId);
+    persistIstemler();
+    
+    showNotification('İstek formu düzenleme için hazırlandı. Değişiklikleri kaydedin.', 'info');
+}
+
+// İstek sil
+function istemSil(istemId) {
+    if (!confirm('Bu isteği silmek istediğinize emin misiniz?')) return;
+    
+    ISTEMLER = ISTEMLER.filter(i => i.id !== istemId);
+    persistIstemler();
+    renderIstemListesi();
+    showNotification('İstek başarıyla silindi!', 'success');
+}
+
+// İstek formunu temizle
+function temizleIstemFormu() {
+    document.getElementById('istemUrunAdi').value = '';
+    document.getElementById('istemSinif').value = '';
+    document.getElementById('istemMiktar').value = '';
+    document.getElementById('istemYapan').value = '';
+    document.getElementById('istemIletisim').value = '';
+    document.getElementById('istemAdres').value = '';
+    document.getElementById('istemAciklama').value = '';
+    document.getElementById('istemOncelik').value = 'normal';
+    document.getElementById('istemTarih').value = '';
+}
+
+// İstek filtreleme
+function filterIstemler() {
+    renderIstemListesi();
+}
+
+function clearIstemFilter() {
+    document.getElementById('istemArama').value = '';
+    document.getElementById('istemDurumFilter').value = 'tumu';
+    renderIstemListesi();
+}
+
+// İstek sekmesine geçtiğinde çalışacak fonksiyon
+function istemYap() {
+    show('istem');
+    updateIstemDataLists();
+    renderIstemListesi();
+    
+    // Tarihi bugün olarak ayarla
+    const bugun = new Date();
+    const yyyy = bugun.getFullYear();
+    const mm = String(bugun.getMonth() + 1).padStart(2, '0');
+    const dd = String(bugun.getDate()).padStart(2, '0');
+    document.getElementById('istemTarih').value = `${yyyy}-${mm}-${dd}`;
+}
+
+// İstek verilerini localStorage'a kaydet
+function persistIstemler() {
+    localStorage.setItem('ck_istemler_v1', JSON.stringify(ISTEMLER));
+}
+
+// ==================== PDF FONKSİYONLARI ====================
+
+function downloadPDF() {
+    try {
+        // jsPDF kullanımı
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF();
+        
+        // Türkçe karakter desteği için font ayarı
+        doc.setFont('helvetica');
+        
+        // Başlık
+        doc.setFontSize(16);
+        doc.text('CK Kontrol Sistemi - Ürün Raporu', 20, 20);
+        
+        // Tarih
+        const today = new Date();
+        const dateStr = today.toLocaleDateString('tr-TR');
+        doc.setFontSize(10);
+        doc.text(`Rapor Tarihi: ${dateStr}`, 20, 30);
+        
+        // Tablo başlıkları
+        const headers = [['#', 'Ürün Adı', 'Sınıf', 'Depo', 'Bölüm', 'Stok', 'Fiyat', 'Durum', 'Tarih']];
+        
+        // Tablo verileri
+        const data = PRODUCTS.map((product, index) => [
+            index + 1,
+            product.adi || '',
+            product.sinif || '',
+            product.depo || '',
+            `${product.bolCode || ''} - ${product.bolName || ''}`,
+            product.stok || '0',
+            product.fiyat || '0',
+            product.type || '',
+            product.tarih || ''
+        ]);
+        
+        // Tablo oluşturma
+        doc.autoTable({
+            head: headers,
+            body: data,
+            startY: 40,
+            styles: { 
+                fontSize: 8,
+                font: 'helvetica'
+            },
+            headStyles: { 
+                fillColor: [52, 73, 94],
+                font: 'helvetica'
+            },
+            bodyStyles: {
+                font: 'helvetica'
+            }
+        });
+        
+        // PDF'i indir
+        doc.save(`CK_Rapor_${dateStr.replace(/\./g, '_')}.pdf`);
+        showNotification('PDF rapor başarıyla indirildi!', 'success');
+        
+    } catch (error) {
+        console.error('PDF oluşturma hatası:', error);
+        showNotification('PDF oluşturulurken hata oluştu!', 'error');
+    }
+}
+
+// Kullanıcı yönetimi fonksiyonları
+function showUserModal(user = null) {
+    if(!CURRENT_USER || CURRENT_USER.role !== 'admin') {
+        showNotification('Bu işlem için admin yetkisi gereklidir!', 'error');
+        return;
+    }
+    
+    document.getElementById('userModal').style.display = 'flex';
+}
+
+function hideUserModal() {
+    document.getElementById('userModal').style.display = 'none';
+}
+
+function saveUser() {
+    showNotification('Kullanıcı kaydetme işlemi', 'info');
+    hideUserModal();
+}
+
+function renderUsersTable(){
+    const tbody = document.querySelector('#usersTable tbody');
+    if(!tbody) return;
+    tbody.innerHTML = '';
+}
+
+function toggleUserStatus(userId){
+    showNotification('Kullanıcı durumu değiştirme', 'info');
+}
+</script>
+
+</body>
+</html>
